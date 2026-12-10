@@ -304,7 +304,18 @@ input,select,textarea{background:#080f1d!important;color:#f1f5ff!important;borde
 <button class="nav" data-view="profile" data-navkey="profile">♙ Profile</button>
 <button class="nav" data-view="settings" data-navkey="settings">⚙ Settings</button>
 </aside><section class="main">
-<div class="view active" id="dashboard">
+<div class="view active" id="dashboard"><section class="mk-home">
+ <header class="mk-home-head"><div class="mk-home-brand"><div class="mk-home-mark">M<span>↗</span></div><div><div class="mk-home-title">MKHANDI</div><div class="mk-home-sub">AI SCAN</div></div></div><button class="mk-profile-shortcut" onclick="show('profile')" aria-label="Open profile">♙</button></header>
+ <p class="mk-tagline">Trade smarter. Trade with intelligence.</p>
+ <div class="mk-orbit" aria-hidden="true"><div class="mk-orbit-ring"><span class="mk-candle red"></span><span class="mk-candle white"></span><span class="mk-candle blue"></span></div></div>
+ <div class="mk-home-grid">
+  <button class="mk-home-card mk-scan" onclick="show('scan')"><span class="mk-card-icon">▥</span><strong>Scan Charts</strong><small>Upload & analyse with AI</small><i>→</i></button>
+  <button class="mk-home-card mk-watch" onclick="show('scanner')"><span class="mk-card-icon">⌁</span><strong>Watchlist</strong><small>Markets & signals</small><i>→</i></button>
+  <button class="mk-home-card mk-history" onclick="show('history')"><span class="mk-card-icon">◷</span><strong>History</strong><small>Past scans & results</small><i>→</i></button>
+  <button class="mk-home-card mk-settings" onclick="show('settings')"><span class="mk-card-icon">⚙</span><strong>Settings</strong><small>Preferences & account</small><i>→</i></button>
+ </div>
+ <div class="mk-home-foot"><span class="mk-live-dot"></span> MARKET INTELLIGENCE</div>
+</section>
 <div class="dashboard-top">
  <div class="dash-welcome"><div class="dash-icon">◉</div><div><h2>Hello, MKHANDI Trader</h2><p>AI-powered market analysis, locked signals and locally recorded performance.</p></div></div>
  <div class="dash-status"><div class="dash-icon">◉</div><div><small>MARKET STATUS</small><b id="dashMarketStatus">Waiting for market feed</b><small id="dashMarketSub">enable the Live Market Scanner to connect</small></div></div>
@@ -1177,7 +1188,57 @@ document.getElementById("mkHealthRefresh")?.addEventListener("click",refreshClou
 document.getElementById("mkAuthReset").addEventListener("click",async()=>{if(!supabaseClient)return authMessage("Account service is not configured yet.");const email=document.getElementById("mkAuthEmail").value.trim();if(!email)return authMessage("Enter your email address first.");const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin});authMessage(error?error.message:"If the account exists, a password reset email will be sent.",!error);});
 </script>
 
-</body></html>
+<style id="mk-simple-four-ui">
+:root{--mk-red:#ff174b;--mk-blue:#20a8ff}
+html,body{background:#050914!important;color:#f4f7ff}
+body{background:radial-gradient(ellipse at 0 0,#ff174b20,transparent 35%),radial-gradient(ellipse at 100% 22%,#168bff18,transparent 32%),#050914!important}
+.app{max-width:980px!important;padding:14px 14px 92px!important}
+.top{background:#090f1d!important;border:1px solid #263853!important;border-radius:16px!important}
+.layout{display:block!important}
+.side{display:none!important}
+.main{width:100%}
+#dashboard{min-height:calc(100vh - 150px)}
+#dashboard>:not(.mk-home){display:none!important}
+.mk-home{max-width:680px;margin:10px auto 0;padding:18px 12px 12px;border:1px solid #263b5a;border-radius:26px;background:radial-gradient(ellipse at 50% 30%,#101d33 0,transparent 45%),linear-gradient(160deg,#080e1b,#050914 70%);box-shadow:0 20px 60px #0008;overflow:hidden}
+.mk-home-head{display:flex;align-items:center;justify-content:space-between}
+.mk-home-brand{display:flex;align-items:center;gap:11px}
+.mk-home-mark{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ff174b,#b90032);font-weight:1000;font-size:24px;box-shadow:0 0 24px #ff174b40}
+.mk-home-mark span{color:#fff}
+.mk-home-title{font-size:20px;font-weight:950;letter-spacing:1.4px}
+.mk-home-sub{font-size:11px;color:#ff5578;font-weight:950;letter-spacing:3px}
+.mk-profile-shortcut{width:40px;height:40px;border-radius:50%;border:1px solid #344b6c;background:#101b2d;color:#eef5ff;font-size:20px}
+.mk-tagline{text-align:center;color:#a9bad3;font-size:13px;letter-spacing:.3px;margin:18px 0 8px}
+.mk-orbit{height:185px;display:grid;place-items:center;position:relative}
+.mk-orbit:before,.mk-orbit:after{content:"";position:absolute;width:80%;height:1px;top:50%;background:linear-gradient(90deg,transparent,#ff174b88,transparent)}
+.mk-orbit:after{transform:rotate(-24deg);background:linear-gradient(90deg,transparent,#20a8ff88,transparent)}
+.mk-orbit-ring{position:relative;z-index:1;width:146px;height:146px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid transparent;background:linear-gradient(#070d19,#070d19) padding-box,conic-gradient(#ff174b,#54204b,#20a8ff,#163f72,#ff174b) border-box;box-shadow:0 0 28px #ff174b24,0 0 38px #20a8ff20}
+.mk-candle{width:13px;border-radius:2px;position:relative}
+.mk-candle:before{content:"";position:absolute;left:5px;top:-15px;height:calc(100% + 30px);width:2px;background:currentColor}
+.mk-candle.red{height:42px;background:#ff3159;color:#ff3159}
+.mk-candle.white{height:58px;background:#eaf2ff;color:#eaf2ff}
+.mk-candle.blue{height:34px;background:#20a8ff;color:#20a8ff}
+.mk-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mk-home-card{min-height:155px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 10px;border-radius:22px;border:1px solid #314767;background:linear-gradient(145deg,#111d31,#09111f);color:#f5f8ff;box-shadow:inset 0 1px #ffffff0c,0 12px 25px #0004;cursor:pointer;transition:transform .16s,border-color .16s}
+.mk-home-card:active{transform:scale(.98)}
+.mk-home-card .mk-card-icon{font-size:32px;line-height:1.1;color:#b9d5ff;text-shadow:0 0 18px #20a8ff55}
+.mk-home-card strong{font-size:17px;font-weight:900}
+.mk-home-card small{font-size:11px;color:#a7b8d1}
+.mk-home-card i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#14243a;border:1px solid #496080;font-size:17px;margin-top:3px}
+.mk-home-card.mk-scan{border-color:#ff315d;box-shadow:inset 0 0 25px #ff174b12,0 0 20px #ff174b16}
+.mk-home-card.mk-scan .mk-card-icon,.mk-home-card.mk-scan i{color:#ff6681;border-color:#ff315d}
+.mk-home-card.mk-watch{border-color:#168ee5;box-shadow:inset 0 0 25px #168bff12,0 0 20px #168bff14}
+.mk-home-card.mk-watch .mk-card-icon,.mk-home-card.mk-watch i{color:#39baff;border-color:#168ee5}
+.mk-home-foot{display:flex;justify-content:center;align-items:center;gap:8px;color:#8297b5;font-size:9px;font-weight:900;letter-spacing:2px;margin:18px 0 4px}
+.mk-live-dot{width:7px;height:7px;border-radius:50%;background:#22efb3;box-shadow:0 0 10px #22efb3}
+.mk-bottom-nav{position:fixed;z-index:999;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;border:1px solid #2b3d58;border-radius:18px;background:#080f1deF;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0009}
+.mk-bottom-nav button{border:0;background:transparent;color:#9fb0ca;border-radius:12px;padding:8px 3px;font-size:10px;font-weight:850;display:grid;gap:3px;justify-items:center}
+.mk-bottom-nav button span{font-size:18px}
+.mk-bottom-nav button.active{background:linear-gradient(110deg,#ff174b,#bd002d);color:#fff;box-shadow:0 4px 15px #ff174b40}
+@media(min-width:850px){.app{padding-bottom:30px!important}.mk-bottom-nav{position:static;transform:none;margin:18px auto 0}.mk-home{margin-top:18px}.mk-home-card{min-height:175px}}
+@media(max-width:420px){.app{padding:8px 8px 88px!important}.mk-home{padding:15px 10px 10px;border-radius:22px}.mk-orbit{height:160px}.mk-orbit-ring{width:128px;height:128px}.mk-home-card{min-height:136px;padding:12px 7px}.mk-home-card strong{font-size:15px}.mk-home-card small{font-size:10px}}
+</style><script id="mk-simple-four-nav">
+(()=>{const init=()=>{if(document.getElementById('mkBottomNav'))return;const nav=document.createElement('nav');nav.id='mkBottomNav';nav.className='mk-bottom-nav';nav.setAttribute('aria-label','Main navigation');const items=[['dashboard','⌂','Home'],['scan','▥','Scan'],['scanner','⌁','Markets'],['history','◷','History']];items.forEach(([view,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.mkView=view;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{if(typeof window.show==='function')window.show(view);else{const target=document.getElementById(view);if(target){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));target.classList.add('active');}}});nav.appendChild(b)});document.querySelector('.app')?.appendChild(nav);const sync=()=>{const active=document.querySelector('.view.active')?.id||'dashboard';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mkView===active||((active==='aiDeepScanView'||active==='profile'||active==='settings'||active==='health'||active==='performance'||active==='signals')&&b.dataset.mkView==='dashboard')))};new MutationObserver(sync).observe(document.querySelector('.main'),{subtree:true,attributes:true,attributeFilter:['class']});sync();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+</script></body></html>
 
 <style>
 /* Clear, high-contrast conditional price roadmap for unconfirmed scans */
