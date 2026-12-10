@@ -340,7 +340,7 @@ body{background:radial-gradient(ellipse at 0 15%,#ff174b22,transparent 33%),radi
 <div class="mk-selected-market"><div class="eyebrow">SELECTED MARKET</div><div id="selectedSignal"><p class="muted">Choose a market above to see its latest setup.</p></div><button class="scanbtn" id="deep">Run AI Deep Scan</button><div id="liveShareBar" class="sharebar" style="display:none"><button class="sharebtn primary" id="shareSignal">Share signal</button><button class="sharebtn" id="shareScreenshot">Screenshot</button><button class="sharebtn wa" id="shareWhatsApp">WhatsApp</button><button class="sharebtn tg" id="shareTelegram">Telegram</button></div><img id="sharePreview" class="share-card-preview" alt="MKHANDI share preview"></div>
 <div class="mk-watchlist-foot"><span>Live market data</span><b id="scannerLiveCount">0 live</b><span>·</span><span>Locked signals</span><b id="scannerLockedCount">0</b></div>
 <div id="derivDiag" class="note"><span id="diagText">Market feed diagnostics</span></div>
-</div><div class="panel" id="watchlistSentimentPanel" style="margin-top:12px"><div class="eyebrow">MARKET OVERVIEW</div><h2 style="font-size:18px;margin:5px 0">Market Sentiment</h2><div id="sentimentSummary" class="metric-grid"></div><div id="sentimentList" class="table"></div></div></div>
+</div><div class="panel" id="watchlistSentimentPanel" hidden><div id="sentimentSummary" class="metric-grid"></div><div id="sentimentList" class="table"></div></div></div>
 <div class="view" id="aiDeepScanView"><div class="panel"><div class="eyebrow">MKHANDI AI QUALIFICATION</div><h2 style="font-size:20px;margin:5px 0">AI Deep Scan</h2><div class="sub">Run a deeper qualification on the selected watchlist asset using required live H1 and M15 candles, with M5 as optional extra context. This workspace is separate from the continuous scanner.</div><div class="facts"><div class="fact"><span>ASSET</span><b id="deepAssetLabel">Select a watchlist asset</b></div><div class="fact"><span>DATA REQUIREMENT</span><b>30+ live candles</b></div></div><div class="section-title">CHOOSE WATCHLIST ASSET</div><select id="deepAssetSelect" class="tf" style="width:100%;max-width:420px"></select><div class="sharebar"><button class="btn red" id="deepStandalone">🧠 RUN AI DEEP SCAN</button><button class="btn" onclick="show('scanner')">Open Watchlist →</button></div><div id="deepRunStatus" class="row" style="margin-top:10px">Choose an asset and run AI Deep Scan. Start the Live Market Scanner first if market data is not connected.</div><div id="deepResult"></div></div></div>
 <div class="view" id="profile"><div class="panel"><div class="eyebrow">YOUR WORKSPACE</div><h2 style="font-size:20px;margin:5px 0">Profile</h2><div class="sub">Personalise the name shown on your MKHANDI dashboard. This is saved in this browser only.</div><div class="section-title">DISPLAY NAME</div><input id="profileName" class="tf" style="width:100%;max-width:460px" maxlength="60" placeholder="MKHANDI Trader"><div class="sharebar"><button class="btn red" id="saveProfile">SAVE PROFILE</button></div><div id="profileStatus" class="note">Your profile is stored locally in this browser.</div></div></div>
 <div class="view" id="settings"><div class="panel mk-settings-page"><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p class="sub">Only the essentials.</p>
@@ -811,15 +811,15 @@ function selectAsset(i){
     <div class="signal-bias ${bcls}">${esc(publicBias)}</div>
     <div class="signal-action"><span class="badge ${actioncls}">${esc(publicAction)}</span> · ${published?esc(server.confidence)+'% AI VERIFIED':'BACKGROUND AI NOT YET AUTHENTICATED'}</div>
     ${published?`<div class="decision confirmed"><b>AI-AUTHENTICATED SIGNAL</b>Entry ${esc(formatPrice(server.entry))} · Invalidation ${esc(formatPrice(server.invalidation))} · TP2 ${esc(formatPrice(server.tp2))}</div>`:`<div class="decision wait"><b>WAIT · PRIVATE CANDIDATE</b>${esc(server?.wait_reason||'The background engine is monitoring this market. No BUY/SELL signal is public until Deep AI Scan authenticates it.')}</div>`}
-    <div class="facts"><div class="fact"><span>PRICE</span><b>${d.price?formatPrice(d.price):'—'}</b></div><div class="fact"><span>EMA 9 / 21</span><b>${s.ema9&&s.ema21?formatPrice(s.ema9)+' / '+formatPrice(s.ema21):'—'}</b></div><div class="fact"><span>ATR</span><b>${s.atr?formatPrice(s.atr):'—'}</b></div><div class="fact"><span>EXECUTION</span><b>M5</b></div></div><div class="section-title" style="margin-top:10px">LIVE PRICE CHART · M5</div><div class="chart-wrap"><canvas id="selectedChart" class="market-chart"></canvas><div class="chart-legend"><span>▮ Bull candle</span><span>▮ Bear candle</span><span>— EMA 9</span><span>— EMA 21</span></div></div>
+    <div class="mk-simple-market-summary"><div><span>LIVE PRICE</span><b>${d.price?formatPrice(d.price):'—'}</b></div><div><span>MARKET STATUS</span><b>${esc(publicAction)} · ${esc(publicBias)}</b></div></div><details class="mk-technical-details" id="selectedDetails"><summary>Technical details <span>＋</span></summary><div class="mk-technical-content"><div class="facts"><div class="fact"><span>EMA 9 / 21</span><b>${s.ema9&&s.ema21?formatPrice(s.ema9)+' / '+formatPrice(s.ema21):'—'}</b></div><div class="fact"><span>ATR</span><b>${s.atr?formatPrice(s.atr):'—'}</b></div><div class="fact"><span>EXECUTION</span><b>M5</b></div></div><div class="section-title" style="margin-top:10px">LIVE PRICE CHART · M5</div><div class="chart-wrap"><canvas id="selectedChart" class="market-chart"></canvas><div class="chart-legend"><span>▮ Bull candle</span><span>▮ Bear candle</span><span>— EMA 9</span><span>— EMA 21</span></div></div>
     <div class="section-title" style="margin-top:10px">MTF INTELLIGENCE</div>
     <div class="mtfgrid"><div class="mtf"><span>H1 · DIRECTION</span><b>${esc(mt.higherTF?.bias||'WAIT')}</b></div><div class="mtf"><span>M15 · CONFIRM</span><b>${esc(mt.confirmation?.bias||'WAIT')}</b></div><div class="mtf"><span>M5 · EXECUTION</span><b>${esc(mt.execution?.bias||'WAIT')} · ${esc(mt.execution?.action||'WAIT')}</b></div></div>
     <div class="section-title" style="margin-top:10px">TECHNICAL EVIDENCE</div>
     <div class="evidence-grid"><div class="fact"><span>TREND</span><b>${esc(e.trend||'WAIT')}</b></div><div class="fact"><span>MOMENTUM</span><b>${esc(e.momentum||'WAIT')}</b></div><div class="fact"><span>STRUCTURE</span><b>${esc(e.structure||'WAIT')}</b></div><div class="fact"><span>TRIGGER</span><b>${esc(e.trigger||'WAIT')}</b></div><div class="fact"><span>VOLATILITY</span><b>${esc(e.volatility||'WAIT')}</b></div><div class="fact"><span>LOCATION</span><b>${esc(e.location||'WAIT')}</b></div></div>
     <div class="section-title" style="margin-top:10px">MKHANDI DECISION GATES</div><div class="section-title" style="margin-top:10px">RISK PREVIEW</div><div class="facts"><div class="fact"><span>RISK DISTANCE</span><b>${(()=>{const r=riskPreview(d);return r?formatPrice(r.riskDistance):'—'})()}</b></div><div class="fact"><span>TP2 MODEL</span><b>${(()=>{const r=riskPreview(d);return r?formatPrice(r.tp2):'—'})()}</b></div><div class="fact"><span>R:R MODEL</span><b>${(()=>{const r=riskPreview(d);return r?'1 : '+r.rr:'—'})()}</b></div></div>${renderGate(g)}
     <p class="note"><b>${esc(s.signalState==='LOCKED'?'🔒 SIGNAL LOCKED UNTIL INVALIDATED':s.signalState==='INVALIDATED'?'⚠ SIGNAL INVALIDATED':'NO ACTIVE SIGNAL')}</b>${s.signalState==='LOCKED'?' · Entry '+esc(formatPrice(s.lockedEntry))+' · Invalidation '+esc(s.lockedInvalidation!=null?formatPrice(s.lockedInvalidation):'—'):''}</p><p class="note"><b>${esc(s.triggerText||'No confirmed execution trigger')}</b> · ${esc(s.reason||'Awaiting market data.')}</p>
-    <p class="note">${(s.factors||[]).map(esc).join(' · ')}</p>`;
-  drawMarketChart($('selectedChart'),d.candles||d.mtf?.M5||[],s);
+    <p class="note">${(s.factors||[]).map(esc).join(' · ')}</p></div></details>`;
+  drawMarketChart($('selectedChart'),d.candles||d.mtf?.M5||[],s);window.MKHANDI_REDRAW_SELECTED_CHART=()=>drawMarketChart($('selectedChart'),d.candles||d.mtf?.M5||[],s);
   $('deep').disabled=false;
   if($('liveShareBar'))$('liveShareBar').style.display=published?'flex':'none';
 }
@@ -1246,7 +1246,42 @@ body{background:radial-gradient(ellipse at 0 0,#ff174b20,transparent 35%),radial
 @media(max-width:420px){.app{padding:8px 8px 88px!important}.mk-home{padding:15px 10px 10px;border-radius:22px}.mk-orbit{height:160px}.mk-orbit-ring{width:128px;height:128px}.mk-home-card{min-height:136px;padding:12px 7px}.mk-home-card strong{font-size:15px}.mk-home-card small{font-size:10px}}
 </style><script id="mk-simple-four-nav">
 (()=>{const init=()=>{if(document.getElementById('mkBottomNav'))return;const nav=document.createElement('nav');nav.id='mkBottomNav';nav.className='mk-bottom-nav';nav.setAttribute('aria-label','Main navigation');const items=[['scan','▥','Scan'],['scanner','⌁','Watchlist'],['history','◷','History'],['settings','⚙','Settings']];items.forEach(([view,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.mkView=view;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{if(typeof window.show==='function')window.show(view);else{const target=document.getElementById(view);if(target){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));target.classList.add('active');}}});nav.appendChild(b)});document.querySelector('.app')?.appendChild(nav);const sync=()=>{const active=document.querySelector('.view.active')?.id||'dashboard';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mkView===active||((active==='aiDeepScanView'||active==='profile'||active==='health'||active==='performance'||active==='signals')&&b.dataset.mkView==='scan')))};new MutationObserver(sync).observe(document.querySelector('.main'),{subtree:true,attributes:true,attributeFilter:['class']});sync();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
-</script></body></html>
+</script><style id="mk-watchlist-simplification">
+/* Compact watchlist: keep advanced diagnostics available, but out of the way. */
+.mk-watchlist-toolbar{display:flex;gap:8px}
+.mk-feed-state{padding:8px 2px;font-size:12px;color:#9fb1ca}
+.mk-market-card{min-height:70px!important;padding:12px 14px!important;border-radius:16px!important;display:flex!important;align-items:center!important;gap:12px!important}
+.mk-market-card>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mk-market-card>span:first-child b{font-size:15px!important}
+.mk-market-card>span:first-child small{font-size:11px!important;color:#91a5c2!important}
+.mk-market-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.mk-market-right .mk-price{font-size:13px!important;font-weight:850}
+.mk-selected-market{padding:14px!important;border-radius:18px!important}
+.mk-selected-market>.eyebrow{font-size:10px;letter-spacing:2px}
+.mk-selected-market .signal-title{font-size:17px!important;margin:5px 0}
+.mk-selected-market .signal-bias{font-size:25px!important;margin:5px 0}
+.mk-selected-market .signal-action{font-size:13px!important;margin:6px 0}
+.mk-selected-market .decision{padding:10px 12px!important;margin:10px 0!important;font-size:12px!important;line-height:1.4!important}
+.mk-simple-market-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.mk-simple-market-summary>div{padding:12px;border:1px solid #263b56;border-radius:13px;background:#0c192b;min-width:0}
+.mk-simple-market-summary span{display:block;font-size:10px;letter-spacing:1px;color:#9fb1ca;margin-bottom:5px}
+.mk-simple-market-summary b{font-size:15px;color:#f4f7ff;overflow-wrap:anywhere}
+.mk-technical-details{margin:10px 0;border:1px solid #2b405e;border-radius:14px;background:#0a1423;overflow:hidden}
+.mk-technical-details>summary,.mk-market-manage>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:13px 14px;color:#c5d5ec;font-size:13px;font-weight:800}
+.mk-technical-details>summary::-webkit-details-marker,.mk-market-manage>summary::-webkit-details-marker{display:none}
+.mk-technical-details[open]>summary{border-bottom:1px solid #263b56;color:#fff}
+.mk-technical-content{padding:12px}
+.mk-technical-content .section-title{font-size:11px!important;letter-spacing:1.4px}
+.mk-technical-content .mtfgrid{gap:7px}
+.mk-technical-content .evidence-grid{gap:7px}
+.mk-technical-content .fact{padding:10px!important}
+.mk-technical-content .note{font-size:12px!important;line-height:1.45!important}
+.mk-selected-market .scanbtn{margin-top:12px;width:100%;min-height:48px}
+.mk-watchlist-foot{font-size:11px!important;padding:8px 2px!important}
+#derivDiag{display:none!important}
+#watchlistSentimentPanel{display:none!important}
+@media(max-width:520px){.mk-market-card{padding:10px!important}.mk-market-right{gap:5px}.mk-market-right .mk-price{font-size:11px!important}.mk-market-right .badge{font-size:10px!important;padding:5px 7px!important}.mk-simple-market-summary b{font-size:13px}}
+</style><script id="mk-compact-chart-toggle">document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='selectedDetails'&&e.target.open){const c=document.getElementById('selectedChart');if(c&&window.MKHANDI_REDRAW_SELECTED_CHART)window.MKHANDI_REDRAW_SELECTED_CHART();}},{capture:true});</script></body></html>
 
 <style>
 /* Clear, high-contrast conditional price roadmap for unconfirmed scans */
