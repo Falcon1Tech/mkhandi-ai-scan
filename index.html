@@ -285,6 +285,51 @@ body{background:radial-gradient(ellipse at 0 15%,#ff174b22,transparent 33%),radi
 .mk-manage-grid{grid-template-columns:1fr}
 .mk-market-manage .market-items{display:flex;flex-wrap:wrap;gap:8px}
 .mk-market-manage .market-items>*{max-width:100%}
+</style><style id="mk-mockup-exact-skin">
+:root{--bg:#030711;--ink:#f5f7ff}
+html,body{background:#030711!important}
+body{background:radial-gradient(ellipse 55% 24% at 0% 34%,rgba(255,12,55,.18),transparent 75%),radial-gradient(ellipse 55% 24% at 100% 34%,rgba(0,123,255,.19),transparent 75%),radial-gradient(ellipse 45% 18% at 0% 94%,rgba(255,12,55,.23),transparent 75%),radial-gradient(ellipse 45% 18% at 100% 94%,rgba(0,123,255,.23),transparent 75%),#030711!important}
+body:before{opacity:.05!important;background-size:44px 44px!important}
+.app{padding:12px!important}
+.top{display:none!important}
+.layout{display:block!important}
+.side{display:none!important}
+.mk-home{max-width:880px;min-height:calc(100svh - 24px);margin:0 auto!important;padding:30px 26px 28px!important;border:1px solid #273b5a!important;border-radius:38px!important;background:radial-gradient(ellipse at 50% 36%,rgba(8,21,42,.7),transparent 55%),linear-gradient(180deg,#02050d,#030916 72%,#050b1a)!important;box-shadow:0 0 0 1px #14243a,0 20px 70px #000b!important;position:relative;isolation:isolate}
+.mk-home:before,.mk-home:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-8%;right:-8%;height:34%;filter:blur(1px);opacity:.9}
+.mk-home:before{top:20%;background:radial-gradient(ellipse at 0% 50%,transparent 32%,rgba(255,12,55,.16) 34%,transparent 58%),radial-gradient(ellipse at 100% 50%,transparent 32%,rgba(0,123,255,.18) 34%,transparent 58%)}
+.mk-home:after{bottom:-2%;background:radial-gradient(ellipse at 0% 100%,rgba(255,12,55,.28),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(0,123,255,.27),transparent 46%)}
+.mk-home-head{min-height:150px;display:flex;justify-content:center;align-items:center;position:relative}
+.mk-home-brand{display:flex;flex-direction:column;align-items:center;gap:0}
+.mk-brand-emblem{width:132px;height:90px;filter:drop-shadow(0 0 12px #ff174b33)}
+.mk-home-title{font-size:clamp(29px,5vw,44px)!important;font-style:italic;font-weight:950;letter-spacing:1px;color:#f4f6fc}
+.mk-home-sub{font-size:22px!important;letter-spacing:3px;color:#f3133d;font-weight:950;font-style:italic}
+.mk-profile-shortcut{right:0;top:8px;width:62px;height:62px}
+.mk-profile-shortcut svg{width:30px;height:30px;fill:none;stroke:#f2f6ff;stroke-width:2.2}
+.mk-tagline{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(14px,2vw,22px)!important;color:#f3f5fc!important;margin:8px 0 10px!important;white-space:nowrap}
+.mk-tagline span{width:55px;height:1px;background:linear-gradient(90deg,transparent,#b8c8df)}
+.mk-tagline span:last-child{transform:scaleX(-1)}
+.mk-orbit{height:290px!important}
+.mk-orbit:before{inset:20px -8%!important;background:linear-gradient(110deg,transparent 8%,#ff164b55 22%,transparent 45%,#078bff55 78%,transparent 94%)!important;clip-path:polygon(0 30%,25% 58%,52% 50%,100% 0,100% 100%,55% 75%,20% 100%,0 72%)!important}
+.mk-orbit-ring{width:220px!important;height:220px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:18px!important;background:linear-gradient(#030711,#030711) padding-box,conic-gradient(#ff174b,#ffb0c0,#078bff,#123d83,#ff174b) border-box!important;box-shadow:0 0 24px #ff174b55,0 0 38px #078bff55!important}
+.mk-candle{width:22px!important;border-radius:3px!important;position:relative!important;background:#ff174b!important}
+.mk-candle:before{content:"";position:absolute;left:9px!important;top:-22px!important;bottom:-22px!important;width:3px!important;background:inherit!important}
+.mk-candle.white{background:#f4f6ff!important}
+.mk-candle.blue{background:#078bff!important}
+.mk-home-grid{gap:18px!important}
+.mk-home-card{min-height:220px!important;border-radius:34px!important;gap:10px!important;background:linear-gradient(145deg,#0c172a,#050d1d)!important;border:2px solid #526c91!important;box-shadow:inset 0 0 35px #15345c55,0 10px 28px #0009!important}
+.mk-home-card .mk-card-icon{width:68px;height:68px;font-size:0!important;color:#e8f0ff!important;filter:drop-shadow(0 0 9px #168dff66)}
+.mk-home-card.mk-scan{border-color:#ff315d!important;background:linear-gradient(145deg,#270613,#100815)!important;box-shadow:0 0 24px #ff174b3d,inset 0 0 30px #ff174b1c!important}
+.mk-home-card.mk-scan .mk-card-icon{color:#ff315d!important;filter:drop-shadow(0 0 9px #ff174b99)}
+.mk-home-card.mk-watch{border-color:#159cff!important;box-shadow:0 0 24px #078bff3d,inset 0 0 30px #078bff1c!important}
+.mk-home-card.mk-watch .mk-card-icon{color:#13aaff!important;filter:drop-shadow(0 0 10px #078bff99)}
+.mk-home-card.mk-history .mk-card-icon,.mk-home-card.mk-settings .mk-card-icon{color:#d9e7ff!important}
+.mk-home-card strong{font-size:clamp(19px,2.4vw,27px)!important}
+.mk-home-card small{font-size:clamp(12px,1.6vw,17px)!important}
+.mk-home-card i{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff77;background:linear-gradient(135deg,#ff174b,#bd0038)!important;font-size:25px!important}
+.mk-home-card.mk-watch i{background:linear-gradient(135deg,#10caff,#0065ff)!important}
+.mk-home-card.mk-history i,.mk-home-card.mk-settings i{background:linear-gradient(135deg,#a9c7ef,#223b5d)!important}
+.mk-home-foot{display:none!important}
+@media(max-width:650px){.app{padding:8px!important}.mk-home{min-height:calc(100svh - 16px);padding:22px 16px 24px!important;border-radius:30px!important}.mk-home-head{min-height:130px}.mk-brand-emblem{width:112px;height:75px}.mk-home-title{font-size:32px!important}.mk-home-sub{font-size:18px!important}.mk-tagline{font-size:14px!important;gap:7px}.mk-tagline span{width:22px}.mk-orbit{height:240px!important}.mk-orbit-ring{width:190px!important;height:190px!important}.mk-home-grid{gap:12px!important}.mk-home-card{min-height:178px!important;border-radius:26px!important}.mk-home-card .mk-card-icon{width:54px;height:54px}.mk-home-card strong{font-size:19px!important}.mk-home-card small{font-size:12px!important}.mk-home-card i{width:38px;height:38px}.mk-profile-shortcut{width:48px;height:48px;right:0;top:4px}}
 </style></head><body>
 <section id="mkAuthGate" hidden aria-hidden="true"></section>
 <style>#mkAuthGate{display:none!important}</style>
@@ -306,16 +351,21 @@ body{background:radial-gradient(ellipse at 0 15%,#ff174b22,transparent 33%),radi
 <button class="nav" data-view="settings" data-navkey="settings">⚙ Settings</button>
 </aside><section class="main">
 <div class="view active" id="dashboard"><section class="mk-home">
- <header class="mk-home-head"><div class="mk-home-brand"><div class="mk-home-mark">M<span>↗</span></div><div><div class="mk-home-title">MKHANDI</div><div class="mk-home-sub">AI SCAN</div></div></div><button class="mk-profile-shortcut" onclick="show('profile')" aria-label="Open profile">♙</button></header>
- <p class="mk-tagline">Trade smarter. Trade with intelligence.</p>
+ <header class="mk-home-head">
+  <div class="mk-home-brand">
+   <svg class="mk-brand-emblem" viewBox="0 0 120 90" role="img" aria-label="MKHANDI emblem"><path d="M8 76 36 26 56 52 91 8" fill="none" stroke="#f3133d" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/><path d="M55 75 91 39 108 55 108 76" fill="none" stroke="#e8efff" stroke-width="10" stroke-linejoin="miter"/><path d="M83 8h18v18" fill="none" stroke="#f3133d" stroke-width="9"/></svg>
+   <div class="mk-home-title">MKHANDI</div><div class="mk-home-sub">AI SCAN</div>
+  </div>
+  <button class="mk-profile-shortcut" onclick="show('profile')" aria-label="Open profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-1.8a7.5 7.5 0 0 1 15 0V21z"/></svg></button>
+ </header>
+ <p class="mk-tagline"><span></span>Trade Smarter. Trade with Intelligence.<span></span></p>
  <div class="mk-orbit" aria-hidden="true"><div class="mk-orbit-ring"><span class="mk-candle red"></span><span class="mk-candle white"></span><span class="mk-candle blue"></span></div></div>
  <div class="mk-home-grid">
-  <button class="mk-home-card mk-scan" onclick="show('scan')"><span class="mk-card-icon">▥</span><strong>Scan Charts</strong><small>Upload & analyse with AI</small><i>→</i></button>
-  <button class="mk-home-card mk-watch" onclick="show('scanner')"><span class="mk-card-icon">⌁</span><strong>Watchlist</strong><small>Markets & signals</small><i>→</i></button>
-  <button class="mk-home-card mk-history" onclick="show('history')"><span class="mk-card-icon">◷</span><strong>History</strong><small>Past scans & results</small><i>→</i></button>
-  <button class="mk-home-card mk-settings" onclick="show('settings')"><span class="mk-card-icon">⚙</span><strong>Settings</strong><small>Preferences & account</small><i>→</i></button>
+  <button class="mk-home-card mk-scan" onclick="show('scan')"><svg class="mk-card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 23V10h13M43 10h13v13M56 41v13H43M21 54H8V41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M25 36V25m0 0v-5m0 16v8m12-17V16m0 11v15m12-19v-7m0 7v17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="22" y="26" width="6" height="10" rx="1" fill="currentColor"/><rect x="34" y="24" width="6" height="13" rx="1" fill="currentColor"/><rect x="46" y="28" width="6" height="9" rx="1" fill="currentColor"/></svg><strong>Scan Charts</strong><small>Upload & analyse with AI</small><i>→</i></button>
+  <button class="mk-home-card mk-watch" onclick="show('scanner')"><svg class="mk-card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 49h9V39H8zm17 0h9V29h-9zm17 0h9V18h-9z" fill="currentColor"/><path d="m7 31 15-12 10 5L52 5m-12 0h12v12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Watchlist</strong><small>Monitor markets & signals</small><i>→</i></button>
+  <button class="mk-home-card mk-history" onclick="show('history')"><svg class="mk-card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24a25 25 0 1 1-1 14M8 10v15h15M32 16v17l12 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>History</strong><small>View past scans & results</small><i>→</i></button>
+  <button class="mk-home-card mk-settings" onclick="show('settings')"><svg class="mk-card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m26 5 12 0 2 7 6 3 7-3 7 10-5 6v7l5 6-7 10-7-3-6 3-2 7H26l-2-7-6-3-7 3-7-10 5-6v-7l-5-6 7-10 7 3 6-3z" transform="translate(0 0) scale(.9) translate(3 3)" fill="currentColor"/><circle cx="32" cy="32" r="10" fill="#0a1425" stroke="currentColor" stroke-width="5"/></svg><strong>Settings</strong><small>Preferences & account</small><i>→</i></button>
  </div>
- <div class="mk-home-foot"><span class="mk-live-dot"></span> MARKET INTELLIGENCE</div>
 </section>
 <div class="dashboard-top">
  <div class="dash-welcome"><div class="dash-icon">◉</div><div><h2>Hello, MKHANDI Trader</h2><p>AI-powered market analysis, locked signals and locally recorded performance.</p></div></div>
