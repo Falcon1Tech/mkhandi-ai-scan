@@ -222,11 +222,19 @@ export default async function handler(req, res) {
     const body = await readBody(req);
     const fields = parseMultipart(body, req.headers["content-type"]);
     const chartNames = ["MN1", "W1", "D1", "H4", "H1", "M30", "M15", "M5", "M1"];
+    const profiles = {
+      SCALP: { required: ["H1", "M15", "M5"], execution: "M5", horizon: "SCALP" },
+      INTRADAY: { required: ["H4", "H1", "M15"], execution: "M15", horizon: "INTRADAY" },
+      SWING: { required: ["D1", "H4", "H1"], execution: "H4", horizon: "SWING" }
+    };
+    const profileName = String(fields.timeframeProfile || "").toUpperCase();
+    const profile = profiles[profileName] || { required: ["H1", "M15"], execution: "M15", horizon: "INTRADAY" };
     const chartFiles = chartNames.filter(name => fields[name]?.data?.length);
-    const missingRequired = ["H1", "M15"].filter(name => !fields[name]?.data?.length);
-    if (missingRequired.length) return send(res, 400, { error: "H1 and M15 charts are required. Missing: " + missingRequired.join(", ") + ". A third timeframe is optional." });
+    const missingRequired = profile.required.filter(name => !fields[name]?.data?.length);
+    if (missingRequired.length) return send(res, 400, { error: profile.required.join(", ") + " charts are required for this scan style. Missing: " + missingRequired.join(", ") + "." });
     const images = chartFiles.map(name => ({ name, data: imageToDataUrl(fields[name], name) }));
-    const timeframe = String(fields.executionTimeframe || "M15").slice(0, 12);
+    const timeframe = String(fields.executionTimeframe || profile.execution).slice(0, 12);
+    const timeframeGuide = profile.required[0] + " establishes the higher-timeframe direction, " + profile.required[1] + " confirms market structure, and " + profile.required[2] + " is used for entry timing. All three selected timeframes are required for this profile.";
     const instrument = String(fields.instrument || "Uploaded chart").slice(0, 100);
     const context = fields.technicalState ? String(fields.technicalState).slice(0, 12000) : "";
     const content = [
