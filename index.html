@@ -258,35 +258,8 @@ input,select,textarea{background:#080f1d!important;color:#f1f5ff!important;borde
 }
 
 .journal-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.journal-levels span{background:#101c2b;border:1px solid #29364b;border-radius:8px;padding:8px;color:#9fb0ca;font-size:10px}.journal-levels b{display:block;color:#f5f7ff;font-size:12px;margin-top:3px}.journal-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.journal-actions .smallbtn{background:#111b2b;border-color:#35445d;color:#eef3ff}.journal-actions .smallbtn:hover{border-color:#ff1238;color:#fff}.journal-note{width:100%;margin-top:8px;padding:9px;border-radius:8px;border:1px solid #29364b;background:#0b1220;color:#eef3ff}.journal-actions .smallbtn:focus{outline:2px solid #ff1238}@media(max-width:600px){.journal-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body>
-<section id="mkAuthGate" class="mk-auth-gate" aria-label="MKHANDI account access">
-  <div class="mk-auth-card">
-    <div class="mk-auth-brand"><span class="mk-auth-mark">M</span><div><h1>MKHANDI AI SCAN</h1><p>Personal trading intelligence workspace</p></div></div>
-    <div id="mkAuthForm">
-      <h2 id="mkAuthHeading">Welcome back</h2><p class="mk-auth-copy" id="mkAuthSubheading">Sign in to access your scanner, journal and performance history.</p>
-      <label for="mkAuthEmail">Email address</label><input id="mkAuthEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <label for="mkAuthPassword">Password</label><input id="mkAuthPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
-      <div class="mk-auth-actions"><button id="mkAuthSubmit" class="mk-auth-primary">Sign in</button><button id="mkAuthToggle" class="mk-auth-link" type="button">Create account</button></div>
-      <button id="mkAuthReset" class="mk-auth-link mk-auth-reset" type="button">Forgot password?</button>
-      <div class="mk-auth-divider"><span>or continue with</span></div>
-      <button id="mkGoogleSignIn" class="mk-auth-provider" type="button"><b>G</b> Continue with Google</button>
-      <button id="mkAppleSignIn" class="mk-auth-provider" type="button"><b>●</b> Continue with Apple</button>
-      <p id="mkAuthMessage" class="mk-auth-message" role="status"></p>
-      <p class="mk-auth-legal">By continuing, you agree to use MKHANDI AI SCAN as an analysis tool. It does not place trades or guarantee outcomes.</p>
-    </div>
-    <div id="mkAuthSetupNotice" class="mk-auth-setup" hidden><h2>Account sign-in setup required</h2><p>The account screen is ready, but the Supabase project URL and publishable key must be configured before authentication can run.</p><p>Configure <code>window.MKHANDI_SUPABASE_URL</code> and <code>window.MKHANDI_SUPABASE_ANON_KEY</code> in the app configuration, then reload.</p></div>
-  </div>
-</section>
-<style>
-#mkAuthGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 15% 10%,#172b4a 0,transparent 42%),linear-gradient(145deg,#070b15,#111827 70%,#220d17);overflow:auto}
-#mkAuthGate[hidden],#mkhandiApp[hidden]{display:none!important}
-.mk-auth-card{width:min(100%,440px);padding:30px;border:1px solid #34435a;border-radius:22px;background:#0d1524;color:#f8fafc;box-shadow:0 24px 80px #0008}
-.mk-auth-brand{display:flex;gap:13px;align-items:center;margin-bottom:30px}.mk-auth-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e30613;color:white;font-size:24px;font-weight:950}.mk-auth-brand h1{font-size:17px;letter-spacing:.3px;margin:0}.mk-auth-brand p{font-size:12px;color:#9eacc0;margin:5px 0 0}
-.mk-auth-card h2{font-size:25px;margin:0 0 7px;letter-spacing:-.5px}.mk-auth-copy{font-size:13px;color:#a8b5c8;line-height:1.5;margin:0 0 22px}.mk-auth-card label{display:block;font-size:12px;font-weight:750;margin:14px 0 7px;color:#d9e1ee}
-.mk-auth-card input{width:100%;padding:13px 14px;border:1px solid #35445a;border-radius:10px;background:#080e19;color:#fff;font:inherit;outline:none}.mk-auth-card input:focus{border-color:#e30613;box-shadow:0 0 0 3px #e3061326}
-.mk-auth-actions{display:flex;gap:12px;align-items:center;margin-top:20px}.mk-auth-primary{flex:1;padding:13px 15px;border:0;border-radius:10px;background:#e30613;color:#fff;font-weight:850;cursor:pointer}.mk-auth-primary:disabled{opacity:.6;cursor:wait}.mk-auth-link{border:0;background:transparent;color:#ff737b;font-weight:750;cursor:pointer;padding:8px 0}.mk-auth-reset{font-size:12px;margin-top:6px}
-.mk-auth-divider{display:flex;align-items:center;gap:12px;color:#8290a5;font-size:11px;margin:18px 0}.mk-auth-divider:before,.mk-auth-divider:after{content:"";height:1px;background:#29364a;flex:1}.mk-auth-provider{width:100%;padding:12px;margin:5px 0;border:1px solid #35445a;border-radius:10px;background:#121e30;color:#f7f9fc;font-weight:750;cursor:pointer}.mk-auth-provider b{display:inline-grid;place-items:center;width:22px;margin-right:8px;font-size:16px}.mk-auth-message{min-height:18px;font-size:12px;line-height:1.5;color:#fca5a5}.mk-auth-message.ok{color:#86efac}.mk-auth-legal{font-size:10px;color:#8492a6;line-height:1.5;margin:17px 0 0}.mk-auth-setup{color:#dbeafe;line-height:1.7}.mk-auth-setup code{overflow-wrap:anywhere;color:#fda4af}
-@media(max-width:480px){.mk-auth-card{padding:23px 19px;border-radius:17px}.mk-auth-card h2{font-size:23px}}
-</style>
+<section id="mkAuthGate" hidden aria-hidden="true"></section>
+<style>#mkAuthGate{display:none!important}</style>
 
 <main class="app" id="mkhandiApp" hidden>
 <header class="top"><button class="drawerbtn" id="menu">☰</button><div class="brand"><div class="mark"><div class="candles"><i class="c a"></i><i class="c r"></i><i class="c b"></i></div></div><h1>MKHANDI AI SCAN<small>AI CHART SCANNER</small></h1></div><div class="online"><i class="dot"></i> PLATFORM ONLINE</div></header>
@@ -304,7 +277,18 @@ input,select,textarea{background:#080f1d!important;color:#f1f5ff!important;borde
 <button class="nav" data-view="profile" data-navkey="profile">♙ Profile</button>
 <button class="nav" data-view="settings" data-navkey="settings">⚙ Settings</button>
 </aside><section class="main">
-<div class="view active" id="dashboard">
+<div class="view active" id="dashboard"><section class="mk-home">
+ <header class="mk-home-head"><div class="mk-home-brand"><div class="mk-home-mark">M<span>↗</span></div><div><div class="mk-home-title">MKHANDI</div><div class="mk-home-sub">AI SCAN</div></div></div><button class="mk-profile-shortcut" onclick="show('profile')" aria-label="Open profile">♙</button></header>
+ <p class="mk-tagline">Trade smarter. Trade with intelligence.</p>
+ <div class="mk-orbit" aria-hidden="true"><div class="mk-orbit-ring"><span class="mk-candle red"></span><span class="mk-candle white"></span><span class="mk-candle blue"></span></div></div>
+ <div class="mk-home-grid">
+  <button class="mk-home-card mk-scan" onclick="show('scan')"><span class="mk-card-icon">▥</span><strong>Scan Charts</strong><small>Upload & analyse with AI</small><i>→</i></button>
+  <button class="mk-home-card mk-watch" onclick="show('scanner')"><span class="mk-card-icon">⌁</span><strong>Watchlist</strong><small>Markets & signals</small><i>→</i></button>
+  <button class="mk-home-card mk-history" onclick="show('history')"><span class="mk-card-icon">◷</span><strong>History</strong><small>Past scans & results</small><i>→</i></button>
+  <button class="mk-home-card mk-settings" onclick="show('settings')"><span class="mk-card-icon">⚙</span><strong>Settings</strong><small>Preferences & account</small><i>→</i></button>
+ </div>
+ <div class="mk-home-foot"><span class="mk-live-dot"></span> MARKET INTELLIGENCE</div>
+</section>
 <div class="dashboard-top">
  <div class="dash-welcome"><div class="dash-icon">◉</div><div><h2>Hello, MKHANDI Trader</h2><p>AI-powered market analysis, locked signals and locally recorded performance.</p></div></div>
  <div class="dash-status"><div class="dash-icon">◉</div><div><small>MARKET STATUS</small><b id="dashMarketStatus">Waiting for market feed</b><small id="dashMarketSub">enable the Live Market Scanner to connect</small></div></div>
@@ -1138,10 +1122,10 @@ async function afterLogin(session){
 }
 window.MKHANDI_REFRESH_HEALTH=refreshCloudHealth;
 window.MKHANDI_SYNC_WATCHLIST=()=>supabaseClient?.auth.getUser().then(({data})=>data.user&&syncWatchlist(data.user.id));window.MKHANDI_SYNC_HISTORY=()=>supabaseClient?.auth.getUser().then(({data})=>data.user&&syncCloudHistory(data.user.id));window.MKHANDI_SYNC_SIGNAL_STATES=()=>supabaseClient?.auth.getUser().then(({data})=>data.user&&syncCloudSignalStates(data.user.id));
-function showApp(session){const signedIn=!!session;gate.hidden=signedIn;app.hidden=!signedIn;let accountButton=document.getElementById("mkAuthAccountButton");if(!accountButton){accountButton=document.createElement("button");accountButton.id="mkAuthAccountButton";accountButton.type="button";accountButton.style.cssText="position:fixed;right:12px;top:12px;z-index:99998;border:1px solid #34435a;border-radius:9px;background:#0d1524;color:#f8fafc;padding:8px 12px;font-weight:700;cursor:pointer";document.body.appendChild(accountButton);}if(signedIn){const email=session.user?.email||"Account";accountButton.textContent="Sign out · "+email;accountButton.title="Sign out of MKHANDI AI SCAN";accountButton.onclick=async()=>{accountButton.disabled=true;const {error}=await supabaseClient.auth.signOut();accountButton.disabled=false;if(error){authMessage("Sign out failed: "+error.message);return;}gate.hidden=false;app.hidden=true;setMode(false);};const header=document.querySelector(".top .online");if(header){header.innerHTML='<i class="dot"></i><span>'+email.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</span>';}}else{accountButton.textContent="Sign in";accountButton.title="Sign in to MKHANDI AI SCAN";accountButton.onclick=()=>{gate.hidden=false;app.hidden=true;};accountButton.style.display="none";}if(signedIn)void afterLogin(session);else{if(cloudSignalChannel){supabaseClient?.removeChannel(cloudSignalChannel);cloudSignalChannel=null;}if(cloudStateTimer){clearInterval(cloudStateTimer);cloudStateTimer=null;}window.MKHANDI_CLOUD_SIGNAL_STATES={};window.MKHANDI_RENDER_ALL?.();if(window.MKHANDI_NATIVE?.isConfigured?.())window.MKHANDI_NATIVE.logout();else if(MKHANDI_ONESIGNAL_APP_ID&&oneSignalReady)getOneSignal().then(os=>os.logout()).catch(()=>{});}}
+function showApp(session){const signedIn=!!session;gate.hidden=true;app.hidden=false;let accountButton=document.getElementById("mkAuthAccountButton");if(!accountButton){accountButton=document.createElement("button");accountButton.id="mkAuthAccountButton";accountButton.type="button";accountButton.style.cssText="position:fixed;right:12px;top:12px;z-index:99998;border:1px solid #34435a;border-radius:9px;background:#0d1524;color:#f8fafc;padding:8px 12px;font-weight:700;cursor:pointer";document.body.appendChild(accountButton);}if(signedIn){const email=session.user?.email||"Account";accountButton.textContent="Sign out · "+email;accountButton.title="Sign out of MKHANDI AI SCAN";accountButton.onclick=async()=>{accountButton.disabled=true;const {error}=await supabaseClient.auth.signOut();accountButton.disabled=false;if(error){authMessage("Sign out failed: "+error.message);return;}gate.hidden=false;app.hidden=true;setMode(false);};const header=document.querySelector(".top .online");if(header){header.innerHTML='<i class="dot"></i><span>'+email.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</span>';}}else{accountButton.textContent="Sign in";accountButton.title="Sign in to MKHANDI AI SCAN";accountButton.onclick=()=>{gate.hidden=false;app.hidden=true;};accountButton.style.display="none";}if(signedIn)void afterLogin(session);else{if(cloudSignalChannel){supabaseClient?.removeChannel(cloudSignalChannel);cloudSignalChannel=null;}if(cloudStateTimer){clearInterval(cloudStateTimer);cloudStateTimer=null;}window.MKHANDI_CLOUD_SIGNAL_STATES={};window.MKHANDI_RENDER_ALL?.();if(window.MKHANDI_NATIVE?.isConfigured?.())window.MKHANDI_NATIVE.logout();else if(MKHANDI_ONESIGNAL_APP_ID&&oneSignalReady)getOneSignal().then(os=>os.logout()).catch(()=>{});}}
 function setMode(signup){isSignUp=signup;document.getElementById("mkAuthHeading").textContent=signup?"Create your account":"Welcome back";document.getElementById("mkAuthSubheading").textContent=signup?"Create a secure account to save your signals and journal across devices.":"Sign in to access your scanner, journal and performance history.";document.getElementById("mkAuthSubmit").textContent=signup?"Create account":"Sign in";document.getElementById("mkAuthToggle").textContent=signup?"Already have an account? Sign in":"Create account";document.getElementById("mkAuthPassword").autocomplete=signup?"new-password":"current-password";authMessage("");}
 document.getElementById("mkAuthToggle").addEventListener("click",()=>setMode(!isSignUp));
-if(!MKHANDI_SUPABASE_URL || !MKHANDI_SUPABASE_ANON_KEY){form.hidden=true;notice.hidden=false;app.hidden=true;gate.hidden=false;}
+if(!MKHANDI_SUPABASE_URL || !MKHANDI_SUPABASE_ANON_KEY){form.hidden=true;notice.hidden=true;app.hidden=false;gate.hidden=true;}
 else {
  try {
   let createClient;
@@ -1177,7 +1161,57 @@ document.getElementById("mkHealthRefresh")?.addEventListener("click",refreshClou
 document.getElementById("mkAuthReset").addEventListener("click",async()=>{if(!supabaseClient)return authMessage("Account service is not configured yet.");const email=document.getElementById("mkAuthEmail").value.trim();if(!email)return authMessage("Enter your email address first.");const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin});authMessage(error?error.message:"If the account exists, a password reset email will be sent.",!error);});
 </script>
 
-</body></html>
+<style id="mk-simple-four-ui">
+:root{--mk-red:#ff174b;--mk-blue:#20a8ff}
+html,body{background:#050914!important;color:#f4f7ff}
+body{background:radial-gradient(ellipse at 0 0,#ff174b20,transparent 35%),radial-gradient(ellipse at 100% 22%,#168bff18,transparent 32%),#050914!important}
+.app{max-width:980px!important;padding:14px 14px 92px!important}
+.top{background:#090f1d!important;border:1px solid #263853!important;border-radius:16px!important}
+.layout{display:block!important}
+.side{display:none!important}
+.main{width:100%}
+#dashboard{min-height:calc(100vh - 150px)}
+#dashboard>:not(.mk-home){display:none!important}
+.mk-home{max-width:680px;margin:10px auto 0;padding:18px 12px 12px;border:1px solid #263b5a;border-radius:26px;background:radial-gradient(ellipse at 50% 30%,#101d33 0,transparent 45%),linear-gradient(160deg,#080e1b,#050914 70%);box-shadow:0 20px 60px #0008;overflow:hidden}
+.mk-home-head{display:flex;align-items:center;justify-content:space-between}
+.mk-home-brand{display:flex;align-items:center;gap:11px}
+.mk-home-mark{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ff174b,#b90032);font-weight:1000;font-size:24px;box-shadow:0 0 24px #ff174b40}
+.mk-home-mark span{color:#fff}
+.mk-home-title{font-size:20px;font-weight:950;letter-spacing:1.4px}
+.mk-home-sub{font-size:11px;color:#ff5578;font-weight:950;letter-spacing:3px}
+.mk-profile-shortcut{width:40px;height:40px;border-radius:50%;border:1px solid #344b6c;background:#101b2d;color:#eef5ff;font-size:20px}
+.mk-tagline{text-align:center;color:#a9bad3;font-size:13px;letter-spacing:.3px;margin:18px 0 8px}
+.mk-orbit{height:185px;display:grid;place-items:center;position:relative}
+.mk-orbit:before,.mk-orbit:after{content:"";position:absolute;width:80%;height:1px;top:50%;background:linear-gradient(90deg,transparent,#ff174b88,transparent)}
+.mk-orbit:after{transform:rotate(-24deg);background:linear-gradient(90deg,transparent,#20a8ff88,transparent)}
+.mk-orbit-ring{position:relative;z-index:1;width:146px;height:146px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid transparent;background:linear-gradient(#070d19,#070d19) padding-box,conic-gradient(#ff174b,#54204b,#20a8ff,#163f72,#ff174b) border-box;box-shadow:0 0 28px #ff174b24,0 0 38px #20a8ff20}
+.mk-candle{width:13px;border-radius:2px;position:relative}
+.mk-candle:before{content:"";position:absolute;left:5px;top:-15px;height:calc(100% + 30px);width:2px;background:currentColor}
+.mk-candle.red{height:42px;background:#ff3159;color:#ff3159}
+.mk-candle.white{height:58px;background:#eaf2ff;color:#eaf2ff}
+.mk-candle.blue{height:34px;background:#20a8ff;color:#20a8ff}
+.mk-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mk-home-card{min-height:155px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 10px;border-radius:22px;border:1px solid #314767;background:linear-gradient(145deg,#111d31,#09111f);color:#f5f8ff;box-shadow:inset 0 1px #ffffff0c,0 12px 25px #0004;cursor:pointer;transition:transform .16s,border-color .16s}
+.mk-home-card:active{transform:scale(.98)}
+.mk-home-card .mk-card-icon{font-size:32px;line-height:1.1;color:#b9d5ff;text-shadow:0 0 18px #20a8ff55}
+.mk-home-card strong{font-size:17px;font-weight:900}
+.mk-home-card small{font-size:11px;color:#a7b8d1}
+.mk-home-card i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#14243a;border:1px solid #496080;font-size:17px;margin-top:3px}
+.mk-home-card.mk-scan{border-color:#ff315d;box-shadow:inset 0 0 25px #ff174b12,0 0 20px #ff174b16}
+.mk-home-card.mk-scan .mk-card-icon,.mk-home-card.mk-scan i{color:#ff6681;border-color:#ff315d}
+.mk-home-card.mk-watch{border-color:#168ee5;box-shadow:inset 0 0 25px #168bff12,0 0 20px #168bff14}
+.mk-home-card.mk-watch .mk-card-icon,.mk-home-card.mk-watch i{color:#39baff;border-color:#168ee5}
+.mk-home-foot{display:flex;justify-content:center;align-items:center;gap:8px;color:#8297b5;font-size:9px;font-weight:900;letter-spacing:2px;margin:18px 0 4px}
+.mk-live-dot{width:7px;height:7px;border-radius:50%;background:#22efb3;box-shadow:0 0 10px #22efb3}
+.mk-bottom-nav{position:fixed;z-index:999;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;border:1px solid #2b3d58;border-radius:18px;background:#080f1deF;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0009}
+.mk-bottom-nav button{border:0;background:transparent;color:#9fb0ca;border-radius:12px;padding:8px 3px;font-size:10px;font-weight:850;display:grid;gap:3px;justify-items:center}
+.mk-bottom-nav button span{font-size:18px}
+.mk-bottom-nav button.active{background:linear-gradient(110deg,#ff174b,#bd002d);color:#fff;box-shadow:0 4px 15px #ff174b40}
+@media(min-width:850px){.app{padding-bottom:30px!important}.mk-bottom-nav{position:static;transform:none;margin:18px auto 0}.mk-home{margin-top:18px}.mk-home-card{min-height:175px}}
+@media(max-width:420px){.app{padding:8px 8px 88px!important}.mk-home{padding:15px 10px 10px;border-radius:22px}.mk-orbit{height:160px}.mk-orbit-ring{width:128px;height:128px}.mk-home-card{min-height:136px;padding:12px 7px}.mk-home-card strong{font-size:15px}.mk-home-card small{font-size:10px}}
+</style><script id="mk-simple-four-nav">
+(()=>{const init=()=>{if(document.getElementById('mkBottomNav'))return;const nav=document.createElement('nav');nav.id='mkBottomNav';nav.className='mk-bottom-nav';nav.setAttribute('aria-label','Main navigation');const items=[['scan','▥','Scan'],['scanner','⌁','Watchlist'],['history','◷','History'],['settings','⚙','Settings']];items.forEach(([view,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.mkView=view;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{if(typeof window.show==='function')window.show(view);else{const target=document.getElementById(view);if(target){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));target.classList.add('active');}}});nav.appendChild(b)});document.querySelector('.app')?.appendChild(nav);const sync=()=>{const active=document.querySelector('.view.active')?.id||'dashboard';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mkView===active||((active==='aiDeepScanView'||active==='profile'||active==='health'||active==='performance'||active==='signals')&&b.dataset.mkView==='scan')))};new MutationObserver(sync).observe(document.querySelector('.main'),{subtree:true,attributes:true,attributeFilter:['class']});sync();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+</script></body></html>
 
 <style>
 /* Clear, high-contrast conditional price roadmap for unconfirmed scans */
