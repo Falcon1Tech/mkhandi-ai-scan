@@ -1465,3 +1465,41 @@ body{background:radial-gradient(ellipse at 0 0,#ff174b20,transparent 35%),radial
   #mkhandiApp>.mk-bottom-nav button span{font-size:25px!important}
 }
 </style>
+
+<style id="mk-full-screen-desktop-v3">
+@media (min-width: 1000px){
+  html,body{width:100%!important;min-width:0!important;min-height:100%!important}
+  body{overflow-x:hidden!important}
+  #mkhandiApp.app{display:block!important;box-sizing:border-box!important;width:calc(100vw - 72px)!important;max-width:none!important;min-width:0!important;margin:0 auto!important;padding:24px 0 42px!important}
+  #mkhandiApp>.top{display:none!important}
+  #mkhandiApp>.layout{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+  #mkhandiApp>.layout>.side{display:none!important}
+  #mkhandiApp>.layout>.main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important}
+  #mkhandiApp #dashboard.view.active{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+  #mkhandiApp #dashboard>.mk-home{box-sizing:border-box!important;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:30px clamp(28px,4vw,64px) 34px!important;border-radius:30px!important}
+  #mkhandiApp #dashboard .mk-home-head{min-height:100px!important}
+  #mkhandiApp #dashboard .mk-home-brand{gap:10px!important}
+  #mkhandiApp #dashboard .mk-brand-emblem{width:88px!important;height:66px!important}
+  #mkhandiApp #dashboard .mk-home-title{font-size:clamp(30px,3vw,44px)!important}
+  #mkhandiApp #dashboard .mk-home-sub{font-size:16px!important}
+  #mkhandiApp #dashboard .mk-profile-shortcut{width:48px!important;height:48px!important;right:0!important}
+  #mkhandiApp #dashboard .mk-tagline{font-size:17px!important;margin:8px 0 0!important}
+  #mkhandiApp #dashboard .mk-orbit{height:180px!important}
+  #mkhandiApp #dashboard .mk-orbit-ring{width:150px!important;height:150px!important}
+  #mkhandiApp #dashboard .mk-home-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}
+  #mkhandiApp #dashboard .mk-home-card{box-sizing:border-box!important;min-width:0!important;height:210px!important;min-height:210px!important;padding:20px 12px!important;gap:10px!important;border-radius:22px!important}
+  #mkhandiApp #dashboard .mk-home-card .mk-card-icon{width:54px!important;height:54px!important}
+  #mkhandiApp #dashboard .mk-home-card strong{font-size:clamp(18px,1.5vw,24px)!important;line-height:1.2!important}
+  #mkhandiApp #dashboard .mk-home-card small{font-size:clamp(12px,1vw,15px)!important;line-height:1.35!important}
+  #mkhandiApp #dashboard .mk-home-card i{width:32px!important;height:32px!important;font-size:18px!important}
+  #mkhandiApp #dashboard .mk-home-foot{font-size:10px!important;margin-top:14px!important}
+  #mkhandiApp>.mk-bottom-nav{display:none!important}
+  #mkhandiApp #dashboard .dashboard-top{margin-top:20px!important}
+}
+@media (min-width: 1000px) and (max-height: 850px){
+  #mkhandiApp #dashboard>.mk-home{padding-top:18px!important;padding-bottom:22px!important}
+  #mkhandiApp #dashboard .mk-orbit{height:135px!important}
+  #mkhandiApp #dashboard .mk-orbit-ring{width:118px!important;height:118px!important}
+  #mkhandiApp #dashboard .mk-home-card{height:174px!important;min-height:174px!important}
+}
+</style>
