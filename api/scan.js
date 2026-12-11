@@ -188,18 +188,25 @@ function normalizeAndValidate(result, fields) {
   const selectedTF = String(fields.executionTimeframe || result.executionTimeframe || "M15").toUpperCase();
   const requestedStyle = String(fields.timeframeProfile || "").toUpperCase();
   const tradeStyle = ["SCALP","INTRADAY","SWING"].includes(requestedStyle) ? requestedStyle : (["M1","M5","M15"].includes(selectedTF) ? "SCALP" : (["H4","D1","W1","MN1"].includes(selectedTF) ? "SWING" : "INTRADAY"));
+  // A rejected setup must never expose executable-looking entry/SL/TP figures in the primary trade cards.
+  // Keep any conditional roadmap only in the explicitly labelled tentative-plan fields.
+  const approvedTrade = recommendation !== "NO TRADE";
   return {
     ...result,
     trade_style: tradeStyle,
     instrument: String(fields.instrument || result.instrument || "Uploaded chart").slice(0, 100),
     executionTimeframe: String(fields.executionTimeframe || result.executionTimeframe || "Not specified").slice(0, 12),
     recommendation,
-    entry, stop_loss: sl, take_profit_1: tp1, take_profit_2: tp2,
-    risk_reward: rr,
+    entry: approvedTrade ? entry : null,
+    stop_loss: approvedTrade ? sl : null,
+    take_profit_1: approvedTrade ? tp1 : null,
+    take_profit_2: approvedTrade ? tp2 : null,
+    risk_reward: approvedTrade ? rr : null,
     mms_fibonacci: mmsLevels,
     score: Number.isFinite(result.confidence) ? result.confidence : 0,
     execution_timeframe: String(fields.executionTimeframe || result.executionTimeframe || "M15").slice(0, 12),
-    tp1, tp2,
+    tp1: approvedTrade ? tp1 : null,
+    tp2: approvedTrade ? tp2 : null,
     setup_type: recommendation === "NO TRADE" ? "WAIT FOR CONFIRMATION" : "MMS FIBONACCI BREAKOUT",
     gate_status: recommendation === "NO TRADE" ? "NO TRADE · VALIDATION GATE" : "VALIDATED CANDIDATE · MANUAL REVIEW",
     reasoning: [...new Set(reasons)].map((text, index) => ({ label: "Reason " + (index + 1), value: text })),
