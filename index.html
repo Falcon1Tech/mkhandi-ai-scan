@@ -435,7 +435,33 @@ const GOLDEN_CORE=[
 {name:'Boom 900 Index',symbols:[],aliases:['boom 900 index','boom 900']},
 {name:'Step Index',symbols:['stpRNG'],aliases:['step index','step index 100','step']}
 ];
-const GOLDEN_MAX=10;
+
+ {name:'Boom 50 Index',symbols:[],aliases:['boom 50 index','boom 50']},
+ {name:'Boom 99 Index',symbols:[],aliases:['boom 99 index','boom 99']},
+ {name:'Boom 100 Index',symbols:[],aliases:['boom 100 index','boom 100']},
+ {name:'Boom 150 Index',symbols:[],aliases:['boom 150 index','boom 150']},
+ {name:'Boom 200 Index',symbols:[],aliases:['boom 200 index','boom 200']},
+ {name:'Crash 50 Index',symbols:[],aliases:['crash 50 index','crash 50']},
+ {name:'Crash 99 Index',symbols:[],aliases:['crash 99 index','crash 99']},
+ {name:'Crash 100 Index',symbols:[],aliases:['crash 100 index','crash 100']},
+ {name:'Crash 150 Index',symbols:[],aliases:['crash 150 index','crash 150']},
+ {name:'Crash 200 Index',symbols:[],aliases:['crash 200 index','crash 200']},
+ {name:'Volatility 5 Index',symbols:[],aliases:['volatility 5 index','volatility 5']},
+ {name:'Volatility 15 Index',symbols:[],aliases:['volatility 15 index','volatility 15']},
+ {name:'Volatility 30 Index',symbols:[],aliases:['volatility 30 index','volatility 30']},
+ {name:'Volatility 90 Index',symbols:[],aliases:['volatility 90 index','volatility 90']},
+ {name:'Volatility 5 (1s) Index',symbols:[],aliases:['volatility 5 (1s) index','volatility 5 1s']},
+ {name:'Volatility 10 (1s) Index',symbols:[],aliases:['volatility 10 (1s) index','volatility 10 1s']},
+ {name:'Volatility 15 (1s) Index',symbols:[],aliases:['volatility 15 (1s) index','volatility 15 1s']},
+ {name:'Volatility 30 (1s) Index',symbols:[],aliases:['volatility 30 (1s) index','volatility 30 1s']},
+ {name:'Volatility 90 (1s) Index',symbols:[],aliases:['volatility 90 (1s) index','volatility 90 1s']},
+ {name:'Volatility 150 (1s) Index',symbols:[],aliases:['volatility 150 (1s) index','volatility 150 1s']},
+ {name:'Volatility 250 (1s) Index',symbols:[],aliases:['volatility 250 (1s) index','volatility 250 1s']},
+ {name:'NASDAQ 100 / US Tech 100',symbols:[],aliases:['nasdaq 100','us tech 100','nas100','ustech100','us tech 100 index']},
+ {name:'US30 / Wall Street 30',symbols:[],aliases:['us30','us 30','wall street 30','wall street 30 index']},
+ {name:'Bitcoin / BTCUSD',symbols:[],aliases:['bitcoin','btc usd','btcusd','btc/usd']},
+
+ const GOLDEN_MAX=10;
 const SECONDARY_CATALOG=[
 {name:'Boom 50 Index',symbols:[],aliases:['boom 50 index','boom 50']},
 {name:'Boom 100 Index',symbols:[],aliases:['boom 100 index','boom 100']},
@@ -474,7 +500,7 @@ const SECONDARY_CATALOG=[
 {name:'Multi-Step 2 Index',symbols:['stp2'],aliases:['multi-step 2 index','step index 2','step 2']},{name:'Multi-Step 3 Index',symbols:['stp3'],aliases:['multi-step 3 index','step index 3','step 3']},{name:'Multi-Step 4 Index',symbols:['stp4'],aliases:['multi-step 4 index','step index 4','step 4']}
 ];
 const CATALOG=[...new Map([...GOLDEN_CORE,...SECONDARY_CATALOG].map(c=>[c.name,c])).values()];
-const AI_SCAN_INTERVAL_KEY='mkhandiAiScanInterval';const getAiScanInterval=()=>Number(localStorage.getItem(AI_SCAN_INTERVAL_KEY))===60?60:30;const CONFIG_KEY='mkhandiGoldenList';const LAB_SECONDARY_KEY='mkhandiSecondaryList';const WATCHLIST_DEFAULT_VERSION='20261105-v1';let labSecondary=JSON.parse(localStorage.getItem(LAB_SECONDARY_KEY)||'[]');if(!Array.isArray(labSecondary))labSecondary=[];let golden=GOLDEN_CORE.map(x=>x.name);try{const saved=JSON.parse(localStorage.getItem(CONFIG_KEY)||'null');if(localStorage.getItem('mkhandiWatchlistDefaultVersion')===WATCHLIST_DEFAULT_VERSION&&Array.isArray(saved)){const valid=saved.filter(x=>CATALOG.some(c=>c.name===x));golden=[...new Set(valid)].slice(0,GOLDEN_MAX);if(!golden.length)golden=GOLDEN_CORE.map(x=>x.name)}else{golden=GOLDEN_CORE.map(x=>x.name);localStorage.setItem('mkhandiWatchlistDefaultVersion',WATCHLIST_DEFAULT_VERSION)}}catch{golden=GOLDEN_CORE.map(x=>x.name)}localStorage.setItem(CONFIG_KEY,JSON.stringify(golden));let selectedName=null,ws=null,running=false,connecting=false,symbols=[],symbolMap={},market={},requestMap={},req=10,scanFiles={},scanTf='M5',endpointIndex=0,connectTimer=null,lastAIResult=null;
+const AI_SCAN_INTERVAL_KEY='mkhandiAiScanInterval';const getAiScanInterval=()=>Number(localStorage.getItem(AI_SCAN_INTERVAL_KEY))===60?60:30;const CONFIG_KEY='mkhandiGoldenList';const LAB_SECONDARY_KEY='mkhandiSecondaryList';const WATCHLIST_DEFAULT_VERSION='20261211-v2';let labSecondary=JSON.parse(localStorage.getItem(LAB_SECONDARY_KEY)||'[]');if(!Array.isArray(labSecondary))labSecondary=[];let golden=GOLDEN_CORE.map(x=>x.name);try{const saved=JSON.parse(localStorage.getItem(CONFIG_KEY)||'null');if(localStorage.getItem('mkhandiWatchlistDefaultVersion')===WATCHLIST_DEFAULT_VERSION&&Array.isArray(saved)){const valid=saved.filter(x=>CATALOG.some(c=>c.name===x));golden=[...new Set(valid)].slice(0,GOLDEN_MAX);if(!golden.length)golden=GOLDEN_CORE.map(x=>x.name)}else{golden=GOLDEN_CORE.map(x=>x.name);localStorage.setItem('mkhandiWatchlistDefaultVersion',WATCHLIST_DEFAULT_VERSION)}}catch{golden=GOLDEN_CORE.map(x=>x.name)}localStorage.setItem(CONFIG_KEY,JSON.stringify(golden));let selectedName=null,ws=null,running=false,connecting=false,symbols=[],symbolMap={},market={},requestMap={},req=10,scanFiles={},scanTf='M5',endpointIndex=0,connectTimer=null,lastAIResult=null;
 const DERIV_WS=['wss://ws.binaryws.com/websockets/v3?app_id=1089','wss://ws.derivws.com/websockets/v3?app_id=1089','wss://api.derivws.com/trading/v1/options/ws/public'];
 const legacySecondaryDisabled=[];
 const $=id=>document.getElementById(id),esc=v=>String(v??'—').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
