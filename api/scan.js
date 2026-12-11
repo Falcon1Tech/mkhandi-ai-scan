@@ -1,6 +1,6 @@
 // MKHANDI AI SCAN — server-side chart analysis endpoint
 // Vercel Node.js function. OpenAI credentials remain server-side.
-export const config = { api: { bodyParser: false }, maxDuration: 60 };
+module.exports.config = { api: { bodyParser: false }, maxDuration: 60 };
 
 const MAX_BODY_BYTES = 18 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -114,7 +114,7 @@ const outputSchema = {
 
 // Deterministic MMS Fibonacci engine. Coefficients are mapped from the range low (0.0) to range high (1.0).
 // This keeps all prices reproducible; the AI identifies/assesses anchors, but does not calculate these levels.
-export function calculateMmsFibonacciLevels(rangeLow, rangeHigh) {
+function calculateMmsFibonacciLevels(rangeLow, rangeHigh) {
   if (!Number.isFinite(rangeLow) || !Number.isFinite(rangeHigh) || rangeLow <= 0 || rangeHigh <= rangeLow) return null;
   const span = rangeHigh - rangeLow;
   const coefficients = [
@@ -210,7 +210,7 @@ function normalizeAndValidate(result, fields) {
   };
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
