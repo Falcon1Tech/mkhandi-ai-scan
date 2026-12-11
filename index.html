@@ -1105,7 +1105,7 @@ const app = document.getElementById("mkhandiApp");
 const form = document.getElementById("mkAuthForm");
 const notice = document.getElementById("mkAuthSetupNotice");
 const msg = document.getElementById("mkAuthMessage");
-var window.supabaseClient = null; // Shared across classic script blocks; the scanner and account modules use the same authenticated client.
+window.supabaseClient = null; // Shared across classic script blocks; the scanner and account modules use the same authenticated client.
 let isSignUp = false;
 function authMessage(text, ok=false){msg.textContent=text;msg.classList.toggle("ok",ok)}
 async function getOneSignal(){
