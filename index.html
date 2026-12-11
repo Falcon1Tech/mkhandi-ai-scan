@@ -1540,3 +1540,27 @@ body{background:radial-gradient(ellipse at 0 0,#ff174b20,transparent 35%),radial
   #mkhandiApp #dashboard .mk-home-card{height:170px!important}
 }
 </style>
+
+<style id="mk-consistent-desktop-workspace-v5">
+@media (min-width:1000px){
+  html,body{min-height:100%;background:#030711!important}
+  #mkhandiApp.app{width:100%!important;max-width:none!important;margin:0!important;padding:24px 3vw 32px!important;box-sizing:border-box!important}
+  #mkhandiApp>.layout,#mkhandiApp>.layout>.main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+  #mkhandiApp>.layout>.side,#mkhandiApp>.top{display:none!important}
+  #mkhandiApp .main>.view{display:none;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+  #mkhandiApp .main>.view.active{display:block!important}
+  #mkhandiApp .main>.view:not(#dashboard)>:first-child{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:calc(100vh - 130px)!important;margin:0!important;padding:clamp(28px,3vw,48px)!important;border-radius:28px!important}
+  #mkhandiApp #scan>.hero{min-height:calc(100vh - 130px)!important}
+  #mkhandiApp #watch>.panel,#mkhandiApp #watchlist>.panel{width:100%!important;max-width:none!important}
+  #mkhandiApp .main>.view h2{font-size:clamp(27px,2.1vw,38px)!important}
+  #mkhandiApp .main>.view .eyebrow{font-size:12px!important}
+  #mkhandiApp .main>.view .sub,#mkhandiApp .main>.view p{font-size:clamp(14px,1vw,17px)!important}
+  #mkhandiApp .mk-bottom-nav{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;display:grid!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:18px 0 0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important;padding:10px!important}
+  #mkhandiApp .mk-bottom-nav button{min-height:62px!important;font-size:15px!important}
+  #mkhandiApp .mk-bottom-nav button span{font-size:22px!important}
+  #mkhandiApp .mk-history-page,#mkhandiApp .mk-settings-page{min-height:calc(100vh - 130px)!important}
+}
+@media (min-width:1000px) and (max-height:760px){
+  #mkhandiApp .main>.view:not(#dashboard)>:first-child{min-height:calc(100vh - 110px)!important;padding:24px 30px!important}
+}
+</style>
