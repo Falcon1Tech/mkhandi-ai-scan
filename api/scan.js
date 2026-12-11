@@ -88,6 +88,8 @@ const outputSchema = {
     recommendation: { type: "string", enum: ["BUY", "SELL", "NO TRADE"] },
     overall_bias: { type: "string", enum: ["BULLISH", "BEARISH", "NEUTRAL"] },
     confidence: { type: "number", minimum: 0, maximum: 100 },
+    setup_type: { type: "string", enum: ["BREAKOUT", "CONTINUATION", "RETEST", "REJECTION", "RANGE", "UNCLEAR"] },
+    use_mms_fibonacci: { type: "boolean" },
     range_high: { type: ["number", "null"] },
     range_low: { type: ["number", "null"] },
     summary: { type: "string" },
@@ -109,7 +111,7 @@ const outputSchema = {
     reasons: { type: "array", items: { type: "string" } },
     warnings: { type: "array", items: { type: "string" } }
   },
-  required: ["instrument","executionTimeframe","trade_style","recommendation","overall_bias","confidence","range_high","range_low","summary","market_structure","timeframe_analysis","entry","stop_loss","take_profit_1","take_profit_2","risk_reward","invalidation","support_levels","resistance_levels","potential_entry","potential_stop_loss","potential_tp1","potential_tp2","potential_risk_reward","reasons","warnings"]
+  required: ["instrument","executionTimeframe","trade_style","recommendation","overall_bias","confidence","setup_type","use_mms_fibonacci","range_high","range_low","summary","market_structure","timeframe_analysis","entry","stop_loss","take_profit_1","take_profit_2","risk_reward","invalidation","support_levels","resistance_levels","potential_entry","potential_stop_loss","potential_tp1","potential_tp2","potential_risk_reward","reasons","warnings"]
 };
 
 // Deterministic MMS Fibonacci engine. Coefficients are mapped from the range low (0.0) to range high (1.0).
@@ -151,23 +153,18 @@ function normalizeAndValidate(result, fields) {
   let reasons = Array.isArray(result.reasons) ? result.reasons.slice(0, 8) : [];
   let warnings = Array.isArray(result.warnings) ? result.warnings.slice(0, 8) : [];
   let recommendation = direction;
-  const mmsLevels = calculateMmsFibonacciLevels(result.range_low, result.range_high);
-  if (!mmsLevels) {
-    warnings.push("MMS Fibonacci anchors were not reliably identified. The technical setup may still be assessed using visible structure; MMS-specific levels are unavailable.");
-  }
-  // Use deterministic MMS levels only when the AI has identified a valid range.
-  // Otherwise preserve independently reasoned technical entry/SL/TP levels and validate their geometry below.
-  if (mmsLevels && (direction === "BUY" || direction === "SELL")) {
-    result.entry = direction === "BUY" ? mmsLevels.buy_entry : mmsLevels.sell_entry;
-    result.stop_loss = mmsLevels.stop_loss;
-    result.take_profit_1 = direction === "BUY" ? mmsLevels.buy_close_50 : mmsLevels.sell_close_50;
-    result.take_profit_2 = direction === "BUY" ? mmsLevels.buy_setup_complete : mmsLevels.sell_setup_complete;
+  // MMS Fibonacci is optional context only; it never replaces structural trade levels.
+  const mmsLevels = result.use_mms_fibonacci === true
+    ? calculateMmsFibonacciLevels(result.range_low, result.range_high)
+    : null;
+  if (result.use_mms_fibonacci === true && !mmsLevels) {
+    warnings.push("MMS was considered, but reliable range anchors were unavailable; structural price-action analysis was used.");
   }
   const [entry, sl, tp1, tp2] = [result.entry, result.stop_loss, result.take_profit_1, result.take_profit_2];
   const validPrices = [entry, sl, tp1, tp2].every(v => v === null || (typeof v === "number" && Number.isFinite(v) && v > 0));
-  const geometryOk = entry !== null && sl !== null && tp2 !== null &&
-    ((direction === "BUY" && sl < entry && tp2 > entry) ||
-     (direction === "SELL" && sl > entry && tp2 < entry));
+  const geometryOk = entry !== null && sl !== null && tp1 !== null && tp2 !== null &&
+    ((direction === "BUY" && sl < entry && tp1 > entry && tp2 >= tp1) ||
+     (direction === "SELL" && sl > entry && tp1 < entry && tp2 <= tp1));
   if (!validPrices || (direction !== "NO TRADE" && !geometryOk)) {
     recommendation = "NO TRADE";
     warnings.push("Signal validation failed: prices were missing, invalid, or inconsistent with the proposed direction.");
@@ -184,7 +181,9 @@ function normalizeAndValidate(result, fields) {
       warnings.push("Risk-to-reward did not meet MKHANDI's minimum 1:1.2 candidate threshold.");
     }
   }
-  if (recommendation === "NO TRADE") reasons.push("MKHANDI validation did not confirm a tradeable setup. Wait for clearer confirmation.");
+  if (recommendation === "NO TRADE" && reasons.length === 0) reasons.push("The chart evidence does not yet support a reliable entry and invalidation level.");
+  reasons = [...new Set(reasons)].slice(0, 5);
+  warnings = [...new Set(warnings)].slice(0, 5);
   const selectedTF = String(fields.executionTimeframe || result.executionTimeframe || "M15").toUpperCase();
   const requestedStyle = String(fields.timeframeProfile || "").toUpperCase();
   const tradeStyle = ["SCALP","INTRADAY","SWING"].includes(requestedStyle) ? requestedStyle : (["M1","M5","M15"].includes(selectedTF) ? "SCALP" : (["H4","D1","W1","MN1"].includes(selectedTF) ? "SWING" : "INTRADAY"));
@@ -207,8 +206,8 @@ function normalizeAndValidate(result, fields) {
     execution_timeframe: String(fields.executionTimeframe || result.executionTimeframe || "M15").slice(0, 12),
     tp1: approvedTrade ? tp1 : null,
     tp2: approvedTrade ? tp2 : null,
-    setup_type: recommendation === "NO TRADE" ? "WAIT FOR CONFIRMATION" : "MMS FIBONACCI BREAKOUT",
-    gate_status: recommendation === "NO TRADE" ? "NO TRADE · VALIDATION GATE" : "VALIDATED CANDIDATE · MANUAL REVIEW",
+    setup_type: result.setup_type || (recommendation === "NO TRADE" ? "UNCLEAR" : "CONTINUATION"),
+    gate_status: recommendation === "NO TRADE" ? "NO TRADE · WAIT FOR BETTER EVIDENCE" : "CANDIDATE · MANUAL CONFIRMATION REQUIRED",
     reasoning: [...new Set(reasons)].map((text, index) => ({ label: "Reason " + (index + 1), value: text })),
     evidence: [],
     timeframes: [{ timeframe: "MULTI-TIMEFRAME", assessment: result.timeframe_analysis || "Not available" }],
@@ -252,10 +251,10 @@ module.exports = async function handler(req, res) {
         "Technical scanner context (untrusted supporting context): " + (context || "Not supplied") + ". " +
         "Apply the selected trading profile strictly. Profile: " + profileName + ". Required timeframe roles: " + profile.required[0] + " is higher-timeframe direction, " + profile.required[1] + " is confirmation/structure, and " + profile.required[2] + " is execution timing. These three uploaded timeframes are the required profile evidence; do not silently substitute H1/M15 rules or treat the third timeframe as optional. " +
         "Identify visible structure, trend, support/resistance and timeframe agreement. For screenshot analysis, use readable price-axis labels and visible swing/range boundaries to estimate levels where reasonably possible; label estimates as approximate in warnings. Do not require MMS Fibonacci anchors for every technical setup. If MMS anchors are unclear but a separate technical entry, structural stop and targets can be reasonably estimated, return those levels and explain that they are structural estimates, not verified MMS levels. Return NO TRADE only when direction or risk geometry cannot be responsibly established. " +
-        "Also evaluate the user\u2019s MMS Fibonacci range-breakout methodology when chart evidence supports it. Look for consolidation/range boundaries, relevant swing high and swing low, and whether a breakout is confirmed or still pending. The custom MMS levels are: 2.8 Setup Complete; 2.0 Close 50%; 1.2 2nd chance; 1.0 BUY; 0.5 SL; 0.0 SELL; -0.2 2nd chance; -1.0 Close 50%; -1.8 Setup Complete. Treat these as user-defined labels and level coefficients, not proof of a valid trade. Do not fabricate exact Fibonacci prices or assume anchor orientation if the screenshot does not make them clear; explain uncertainty and return NO TRADE when reliable levels cannot be determined. Consider both BUY and SELL directions for every instrument: do not impose Boom-sell-only or Crash-buy-only restrictions. Assess the actual chart structure and strategy evidence instead. Do not execute trades. " +
+        "MMS Fibonacci is OPTIONAL. Set use_mms_fibonacci=true only when a clearly defined consolidation/range and reliable swing anchors make the user's range-breakout method genuinely useful. Otherwise set it false and analyse ordinary price action. If used, report calculated levels as supporting reference only: never replace or force structural entry, stop, or targets with MMS levels. The custom coefficients are 2.8, 2.0, 1.2, 1.0, 0.5, 0.0, -0.2, -1.0, -1.8; do not infer a trade from a coefficient alone. Consider BUY and SELL for every instrument; do not impose Boom/Crash directional restrictions. Do not execute trades. " +
         "BUY requires a plausible entry, stop below entry and TP2 above entry. SELL requires stop above entry and TP2 below entry. " +
         "Use the selected profile's three timeframe roles consistently: " + profile.required[0] + " direction, " + profile.required[1] + " confirmation and " + profile.required[2] + " execution. The confirmation and execution charts must be assessed as part of the selected profile; do not apply a fixed H1/M15 shortcut. The higher timeframe provides directional context but may be neutral or corrective; do not demand perfect directional agreement if a clear continuation, breakout, or retest exists on the lower profile timeframes without strong opposing structure. Recommend a conditional BUY/SELL candidate when chart evidence supports direction, a plausible entry, logical invalidation/stop, readable levels, confidence of at least 50%, and projected TP2 of at least 1.2R. Prefer an early conditional candidate when a plausible directional setup, approximate entry trigger and logical invalidation exist. A conditional setup may qualify at 50% confidence and 1.2R projected reward-to-risk; clearly state what price action activates it. Reserve NO TRADE for genuinely unclear structure, unreadable/missing levels, strong opposing evidence, or invalid risk geometry. If a coherent setup awaits a trigger, return the candidate direction with a clearly stated trigger and label it conditional. Never invent price levels or force a signal when evidence is insufficient. " +
-        "Classify every viable setup as BREAKOUT, CONTINUATION, RETEST, or REJECTION. Provide a clear trigger and invalidation. Classify trade_style as SCALP, INTRADAY, or SWING based on the setup horizon and structure, not merely the selected timeframe. When a setup is directionally plausible but not triggered, return BUY or SELL only if the entry is explicitly conditional and the price geometry is valid; explain the trigger in potential_entry and label the gate as conditional. Avoid repetitive generic warnings: each warning must refer to a specific chart risk. Do not claim certainty or guaranteed outcomes. Return concise, actionable reasoning and list uncertainties in warnings."
+        "Keep the explanation simple: give 3 to 5 short, specific reasons, one clear trigger, one invalidation condition, and only warnings tied to actual chart uncertainty. Classify setup_type as BREAKOUT, CONTINUATION, RETEST, REJECTION, RANGE, or UNCLEAR. Classify trade_style by the actual setup horizon. A conditional BUY/SELL is a watch candidate, not an active entry; say exactly what must happen before entry. NO TRADE is appropriate when evidence is conflicting, levels cannot be estimated responsibly, or risk geometry fails. Do not claim certainty or guaranteed outcomes. Return concise, actionable reasoning and list uncertainties in warnings."
       },
       ...images.flatMap(i => [{ type: "input_text", text: "Chart timeframe: " + i.name }, { type: "input_image", image_url: i.data, detail: "high" }])
     ];
