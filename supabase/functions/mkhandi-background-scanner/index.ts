@@ -1,7 +1,7 @@
 // MKHANDI server-owned background scanner and AI signal lifecycle.
 // Runs from Supabase Cron; it does not depend on an open browser or Android WebView.
-// Required secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY,
-// MKHANDI_WORKER_SECRET. OneSignal secrets enable push delivery.
+// Required secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, MKHANDI_WORKER_SECRET.
+// OneSignal secrets enable push delivery. Scheduled AI is deliberately disabled.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const cors = { "content-type": "application/json", "cache-control": "no-store" };
@@ -431,7 +431,7 @@ async function processMarket(user: any, market: { name: string; symbol: string }
     // Transient AI errors retry after five minutes; genuine verdicts follow the configured cadence.
     const dueByCadence = (!hasAiVerdict && !hasAiError) ||
       (hasAiError ? (!nextAiAt || Date.now() >= nextAiAt) : (!nextAiAt ? (!lastAiAt || Date.now() - lastAiAt >= intervalMs) : Date.now() >= nextAiAt));
-    const canRunAi = direction === "WAIT" ? dueByCadence : (directionChanged || triggerImproved || dueByCadence);
+    const canRunAi = false; // Manual Deep AI only; scheduled monitoring never calls OpenAI.
 
     if (!canRunAi) {
       // Backfill a public WAIT signal for an already Deep-AI-reviewed candidate.
