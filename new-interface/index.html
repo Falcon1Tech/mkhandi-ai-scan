@@ -70,6 +70,76 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
 .brand{height:auto}
 }
 
+/* MKHANDI red-blue-white visual system: clean MMS-inspired workspace */
+:root{--bg:#edf3fb;--panel:#ffffff;--line:#d3dfef;--muted:#61738e;--text:#10294e;--red:#ed1c35;--blue:#1688dc;--green:#0a9b70}
+body{background:#edf3fb;color:#10294e}
+.app{background:#edf3fb}
+.sidebar{background:linear-gradient(180deg,#082b60 0%,#0d3d7d 58%,#082653 100%);border-right:1px solid #1b4a83}
+.brand{border-bottom-color:#ffffff2a}
+.brand-emblem{width:64px;height:58px;flex:0 0 auto;display:block;position:relative;left:0;top:0;margin:0 auto 3px;overflow:visible}
+.brand-name{line-height:1.02;text-align:center}
+.brand-sub{line-height:1.2;text-align:center}
+.side-foot{background:linear-gradient(135deg,#0b3268,#104987);border-color:#ffffff30}
+main{background:#edf3fb}
+.topbar{background:linear-gradient(105deg,#ffffff 0%,#f0f6ff 55%,#0c3978 55%,#092b5c 100%);border-bottom:1px solid #cfdaea}
+.topbar .eyebrow,.topbar .subhead{color:#5d718e}
+.topbar .page-title{color:#092d61}
+.topbar .live-pill{background:#e7fff4;color:#087b52;border-color:#b7ead4}
+.topbar .icon-btn{background:#0c3978;border-color:#4b77ae;color:#fff}
+.kpi,.panel,.scan-panel,.watch-table,.history-list,.settings-card,.result-cell,.signal-empty,.upload-card,.chart-slot,.workspace-hero,.scan-result,.result-panel{background:#fff;color:#10294e;border-color:#d3dfef;box-shadow:0 5px 16px #173b6810}
+.kpi-label,.kpi-note,.panel-meta,.scan-note,.workspace-hero p,.settings-card>p,.settings-field small,.history-empty p{color:#61738e}
+.kpi-icon{background:#e8f2ff;color:#147ac7}
+.kpi:nth-child(1) .kpi-icon,.kpi:nth-child(4) .kpi-icon{background:#fff0f2;color:#ed1c35}
+.kpi:nth-child(2) .kpi-icon{background:#e7f3ff;color:#1688dc}
+.hero{background:radial-gradient(ellipse at 78% 55%,#d7ebff 0,transparent 35%),linear-gradient(110deg,#0a326b,#104985 60%,#092b60);border-color:#2c6098;box-shadow:0 12px 28px #092b6026}
+.hero-title,.hero-tag{color:#fff}
+.hero-title em{color:#ff667c}
+.hero-rule{background:#ed1c35;box-shadow:0 0 14px #ed1c3577}
+.hero-art{right:5%;bottom:0;width:40%;height:100%;align-items:center;justify-content:center;overflow:visible}
+.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:168px;height:168px;border-radius:50%;display:grid;place-items:center;background:#071a36;border:2px solid #1688dc;box-shadow:0 0 0 5px #ffffff18,0 0 30px #1688dc55;color:#fff;font-size:0}
+.candles{position:relative;z-index:1;height:104px;width:100%;align-items:center;justify-content:center;gap:13px;transform:none;filter:drop-shadow(0 0 8px #1688dc55)}
+.candle{width:12px;height:46px;border-radius:3px;flex:0 0 auto;background:#1688dc;box-shadow:0 0 10px #1688dc55}
+.candle:before{left:5px;top:-14px;bottom:-14px;width:2px}
+.candle.red{background:#ed1c35;box-shadow:0 0 10px #ed1c3555}
+.actions .action,.action{background:#fff;color:#10294e;border:1px solid #cfdaea;box-shadow:0 5px 15px #173b6810}
+.action strong{color:#10294e}.action small{color:#61738e}
+.action:hover{border-color:#1688dc;box-shadow:0 8px 22px #1688dc20}
+.action:first-child{border-color:#ed1c35}
+.action .a-icon{background:#e8f2ff;color:#1688dc}
+.action:first-child .a-icon{background:#fff0f2;color:#ed1c35}
+.action .go{background:#ed1c35;color:#fff}
+.panel-head,.watch-table-head,.history-list-head{background:#0b3975;color:#fff}
+.panel-title{color:#fff}
+.market-row,.watch-row,.signal-row{border-color:#e1e9f3}
+.market-name,.watch-instrument,.signal-title{color:#10294e}
+.market-muted,.watch-muted{color:#61738e}
+.workspace-hero{background:linear-gradient(105deg,#0b3975,#104987);color:#fff;border-color:#1a5795}
+.workspace-hero h2,.workspace-hero p{color:#fff}
+.scan-status{background:#e7f3ff;color:#126eb3;border-color:#b7d8f4}
+.scan-panel,.settings-card{background:#fff}
+.panel-title,.settings-card h3{color:#10294e}
+.settings-field{border-color:#e2eaf4}
+.settings-field label{color:#10294e}
+.settings-field select,.history-toolbar input,.history-toolbar select,.settings-field input[type=number]{background:#f7faff;border-color:#cbd9eb;color:#10294e}
+.secondary-btn{background:#eaf3ff;color:#125b9b;border-color:#c8dbee}
+.primary-btn,.scan-btn{background:linear-gradient(100deg,#ed1c35,#c90f2e);color:#fff;border-color:#ed1c35}
+.filter-chip{background:#f3f7fc;border-color:#d3dfef;color:#526783}
+.filter-chip.active{background:#e5f2ff;border-color:#1688dc;color:#075e9f}
+.signal-tag.buy{background:#e3f8ef;color:#087c52}.signal-tag.sell{background:#fff0f2;color:#cf1732}
+.result-cell strong{color:#10294e}
+.upload-card{background:#f9fbff;border-color:#cbd9eb}
+.upload-card:hover{border-color:#1688dc}
+.history-empty h3{color:#10294e}
+.signal-empty h3{color:#10294e}
+input,select,textarea{color:#10294e}
+.mobile-bottom{background:#082b60f5;border:1px solid #3c6599}
+.mobile-bottom button{color:#d7e6fb}
+.mobile-bottom button.active{background:linear-gradient(140deg,#f12640,#d80f30);color:#fff}
+.mobile-drawer .drawer-card{background:#082b60;border-color:#3c6599}
+.mobile-drawer button{color:#edf4ff}
+@media(max-width:700px){.hero{padding:23px 20px}.hero-copy{max-width:62%}.hero-art{right:0;width:43%}.orb{width:118px;height:118px}.candles{gap:8px}.candle{width:9px;height:36px}.candle:before{left:4px;top:-11px;bottom:-11px}}
+
+
 </style>
 </head>
 <body>
