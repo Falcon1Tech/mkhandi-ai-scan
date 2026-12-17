@@ -338,7 +338,92 @@ body:before{opacity:.05!important;background-size:44px 44px!important}
 .side.open .nav{min-height:58px!important;border-radius:14px!important;font-size:17px!important;font-weight:850!important;text-align:left!important;padding:14px 16px!important;background:#101e33!important;border:1px solid #263f60!important;color:#e6efff!important}
 .side.open .nav.active{background:linear-gradient(110deg,#ff315d,#b51b3a)!important;border-color:#ff8199!important;color:#fff!important}
 @media(max-width:600px){.mk-bottom-nav{width:calc(100% - 20px)!important;gap:3px!important;padding:6px!important}.mk-bottom-nav button{font-size:10px!important}}
-</style><style id="mk-profile-suggestion-v1">.profile-suggestion{border:1px solid #269fdf;border-radius:14px;padding:14px;background:linear-gradient(135deg,#10243c,#101a2c)}.profile-suggestion .sharebtn{margin-top:10px;min-height:44px;font-weight:900}</style></head><body>
+</style><style id="mk-profile-suggestion-v1">.profile-suggestion{border:1px solid #269fdf;border-radius:14px;padding:14px;background:linear-gradient(135deg,#10243c,#101a2c)}.profile-suggestion .sharebtn{margin-top:10px;min-height:44px;font-weight:900}</style>
+<style id="mk-design-foundation-v1">
+/* MKHANDI AI SCAN — Stage 2 shared design foundation.
+   Intentionally limited to tokens and reusable component styling.
+   Page layout, navigation structure, trading logic and integrations are unchanged. */
+:root{
+  color-scheme:dark;
+  --mk-bg:#050914;
+  --mk-bg-deep:#020611;
+  --mk-surface:#091426;
+  --mk-surface-raised:#0d1b30;
+  --mk-surface-soft:#11233b;
+  --mk-border:#263d5d;
+  --mk-border-strong:#385779;
+  --mk-text:#f4f7ff;
+  --mk-text-soft:#c2cee2;
+  --mk-muted:#8fa2bf;
+  --mk-red:#ff174b;
+  --mk-red-deep:#c90038;
+  --mk-blue:#159cff;
+  --mk-blue-soft:#65c5ff;
+  --mk-purple:#8b5cf6;
+  --mk-green:#19d48a;
+  --mk-amber:#ffc45c;
+  --mk-radius-sm:10px;
+  --mk-radius-md:16px;
+  --mk-radius-lg:22px;
+  --mk-radius-xl:28px;
+  --mk-shadow-card:0 12px 34px rgba(0,0,0,.24);
+  --mk-shadow-red:0 0 24px rgba(255,23,75,.12);
+  --mk-shadow-blue:0 0 24px rgba(21,156,255,.12);
+  --mk-space-1:4px;
+  --mk-space-2:8px;
+  --mk-space-3:12px;
+  --mk-space-4:16px;
+  --mk-space-5:20px;
+  --mk-space-6:24px;
+  --mk-font-ui:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html{background:var(--mk-bg-deep);scroll-behavior:smooth}
+body{font-family:var(--mk-font-ui);color:var(--mk-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#mkhandiApp{color:var(--mk-text)}
+#mkhandiApp :where(h1,h2,h3,h4){color:var(--mk-text);letter-spacing:-.025em}
+#mkhandiApp :where(p,small,label){text-wrap:pretty}
+#mkhandiApp :where(button,input,select,textarea){font:inherit}
+#mkhandiApp :where(button,[role="button"],a){-webkit-tap-highlight-color:transparent}
+#mkhandiApp :where(button:not(:disabled),[role="button"],a){cursor:pointer}
+#mkhandiApp :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible){
+  outline:3px solid rgba(21,156,255,.85);outline-offset:3px
+}
+/* Shared surface language */
+#mkhandiApp :where(.panel,.hero,.metric,.mini,.slot,.fact,.gate,.mtf,.candidate,.watch,.ai-summary,.ai-card,.market-item,.mk-market-card,.mk-selected-market,.mk-market-manage){
+  border-color:var(--mk-border);
+}
+#mkhandiApp :where(.panel,.metric,.mini,.slot,.fact,.gate,.mtf,.candidate,.watch,.ai-card,.market-item,.mk-market-card,.mk-selected-market,.mk-market-manage){
+  border-radius:var(--mk-radius-md);
+}
+#mkhandiApp :where(.panel,.metric,.mini,.slot,.fact,.gate,.mtf,.candidate,.watch,.ai-card,.market-item,.mk-market-card,.mk-selected-market,.mk-market-manage){
+  box-shadow:var(--mk-shadow-card);
+}
+#mkhandiApp :where(input,select,textarea){
+  color:var(--mk-text);background:var(--mk-surface-raised);border-color:var(--mk-border-strong);
+  border-radius:var(--mk-radius-sm)
+}
+#mkhandiApp :where(input,select,textarea)::placeholder{color:var(--mk-muted);opacity:1}
+#mkhandiApp :where(button,.btn,.sharebtn,.smallbtn){
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease,color .18s ease
+}
+#mkhandiApp :where(button:not(:disabled),.btn:not(:disabled),.sharebtn:not(:disabled),.smallbtn:not(:disabled)):active{transform:translateY(1px)}
+#mkhandiApp :where(.btn,.sharebtn,.smallbtn){
+  min-height:42px;border-radius:var(--mk-radius-sm);font-weight:800
+}
+#mkhandiApp :where(.nav,.mk-bottom-nav button){font-weight:800}
+#mkhandiApp :where(.muted,.note,.feedline,.status){color:var(--mk-text-soft)}
+#mkhandiApp :where(.online,.status-pill,.badge){letter-spacing:.015em}
+#mkhandiApp ::selection{background:rgba(255,23,75,.35);color:#fff}
+#mkhandiApp ::-webkit-scrollbar{width:9px;height:9px}
+#mkhandiApp ::-webkit-scrollbar-track{background:var(--mk-bg-deep)}
+#mkhandiApp ::-webkit-scrollbar-thumb{background:#294363;border:2px solid var(--mk-bg-deep);border-radius:20px}
+#mkhandiApp ::-webkit-scrollbar-thumb:hover{background:#3d638c}
+@media(prefers-reduced-motion:reduce){
+  #mkhandiApp *,#mkhandiApp *::before,#mkhandiApp *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
+</head><body>
 <section id="mkAuthGate" hidden aria-hidden="true"></section>
 <style>#mkAuthGate{display:none!important}</style>
 
