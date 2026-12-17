@@ -165,6 +165,15 @@ function normalizeAndValidate(result, fields) {
   let reasons = Array.isArray(result.reasons) ? result.reasons.slice(0, 8) : [];
   let warnings = Array.isArray(result.warnings) ? result.warnings.slice(0, 8) : [];
   let recommendation = direction;
+  const chartChecks = Array.isArray(result.chart_validation) ? result.chart_validation.slice(0, 3) : [];
+  const chartMismatch = result.instrument_matches_selection === false || chartChecks.length !== 3 ||
+    chartChecks.some(check => check.timeframe_matches !== true || check.readable !== true);
+  if (chartMismatch) {
+    recommendation = "NO TRADE";
+    warnings.push(result.instrument_matches_selection === false
+      ? "The visible chart instrument does not match the selected asset. Correct the asset selection and upload matching charts."
+      : "One or more uploaded charts are unreadable or their visible timeframe does not match the required slot. Re-upload the correct timeframe before considering a setup.");
+  }
   // MMS Fibonacci is optional context only; it never replaces structural trade levels.
   const mmsLevels = result.use_mms_fibonacci === true
     ? calculateMmsFibonacciLevels(result.range_low, result.range_high)
@@ -201,14 +210,14 @@ function normalizeAndValidate(result, fields) {
   const tradeStyle = ["SCALP","INTRADAY","SWING"].includes(requestedStyle) ? requestedStyle : (["M1","M5","M15"].includes(selectedTF) ? "SCALP" : (["H4","D1","W1","MN1"].includes(selectedTF) ? "SWING" : "INTRADAY"));
   // A rejected setup must never expose executable-looking entry/SL/TP figures in the primary trade cards.
   // Keep any conditional roadmap only in the explicitly labelled tentative-plan fields.
-  const approvedTrade = recommendation !== "NO TRADE";
+  const approvedTrade = recommendation !== "NO TRADE" && !chartMismatch;
   return {
     ...result,
     trade_style: tradeStyle,
     instrument: String(result.instrument_identification || result.instrument || fields.instrument || "Uploaded chart").slice(0, 100),
     instrument_identification: String(result.instrument_identification || result.instrument || "Unidentified").slice(0,100),
     instrument_matches_selection: result.instrument_matches_selection !== false,
-    chart_validation: Array.isArray(result.chart_validation) ? result.chart_validation.slice(0,3) : [],
+    chart_validation: chartChecks,
     pending_order_type: result.pending_order_type || "NONE",
     pending_order_price: Number.isFinite(result.pending_order_price) ? result.pending_order_price : null,
     entry_type_reason: String(result.entry_type_reason || ""),
