@@ -83,6 +83,14 @@ const outputSchema = {
   additionalProperties: false,
   properties: {
     instrument: { type: "string" },
+    instrument_identification: { type: "string" },
+    instrument_matches_selection: { type: "boolean" },
+    chart_validation: { type: "array", items: { type: "object", additionalProperties: false, properties: { expected_timeframe: { type: "string" }, detected_timeframe: { type: "string" }, timeframe_matches: { type: "boolean" }, readable: { type: "boolean" }, orientation: { type: "string", enum: ["PORTRAIT", "LANDSCAPE", "SQUARE", "UNCLEAR"] }, notes: { type: "string" } }, required: ["expected_timeframe","detected_timeframe","timeframe_matches","readable","orientation","notes"] } },
+    pending_order_type: { type: "string", enum: ["MARKET", "BUY LIMIT", "SELL LIMIT", "BUY STOP", "SELL STOP", "NONE"] },
+    pending_order_price: { type: ["number", "null"] },
+    entry_type_reason: { type: "string" },
+    recommended_entries: { type: "integer", minimum: 0, maximum: 3 },
+    position_sizing_guidance: { type: "string" },
     executionTimeframe: { type: "string" },
     trade_style: { type: "string", enum: ["SCALP", "INTRADAY", "SWING"] },
     recommendation: { type: "string", enum: ["BUY", "SELL", "NO TRADE"] },
@@ -115,7 +123,7 @@ const outputSchema = {
     reasons: { type: "array", items: { type: "string" } },
     warnings: { type: "array", items: { type: "string" } }
   },
-  required: ["instrument","executionTimeframe","trade_style","recommendation","overall_bias","confidence","suggested_scan_profile","profile_suggestion_reason","setup_type","use_mms_fibonacci","range_high","range_low","summary","market_structure","timeframe_analysis","entry","stop_loss","take_profit_1","take_profit_2","risk_reward","invalidation","support_levels","resistance_levels","supply_demand_zones","round_number_levels","potential_entry","potential_stop_loss","potential_tp1","potential_tp2","potential_risk_reward","reasons","warnings"]
+  required: ["instrument","instrument_identification","instrument_matches_selection","chart_validation","pending_order_type","pending_order_price","entry_type_reason","recommended_entries","position_sizing_guidance","executionTimeframe","trade_style","recommendation","overall_bias","confidence","suggested_scan_profile","profile_suggestion_reason","setup_type","use_mms_fibonacci","range_high","range_low","summary","market_structure","timeframe_analysis","entry","stop_loss","take_profit_1","take_profit_2","risk_reward","invalidation","support_levels","resistance_levels","supply_demand_zones","round_number_levels","potential_entry","potential_stop_loss","potential_tp1","potential_tp2","potential_risk_reward","reasons","warnings"]
 };
 
 // Deterministic MMS Fibonacci engine. Coefficients are mapped from the range low (0.0) to range high (1.0).
@@ -197,7 +205,15 @@ function normalizeAndValidate(result, fields) {
   return {
     ...result,
     trade_style: tradeStyle,
-    instrument: String(fields.instrument || result.instrument || "Uploaded chart").slice(0, 100),
+    instrument: String(result.instrument_identification || result.instrument || fields.instrument || "Uploaded chart").slice(0, 100),
+    instrument_identification: String(result.instrument_identification || result.instrument || "Unidentified").slice(0,100),
+    instrument_matches_selection: result.instrument_matches_selection !== false,
+    chart_validation: Array.isArray(result.chart_validation) ? result.chart_validation.slice(0,3) : [],
+    pending_order_type: result.pending_order_type || "NONE",
+    pending_order_price: Number.isFinite(result.pending_order_price) ? result.pending_order_price : null,
+    entry_type_reason: String(result.entry_type_reason || ""),
+    recommended_entries: recommendation === "NO TRADE" ? 0 : Math.max(1,Math.min(3,Number(result.recommended_entries)||1)),
+    position_sizing_guidance: String(result.position_sizing_guidance || "Use a fixed account-risk percentage and calculate lots from the MT5 contract specification; do not guess lot size."),
     executionTimeframe: String(fields.executionTimeframe || result.executionTimeframe || "Not specified").slice(0, 12),
     recommendation,
     entry: approvedTrade ? entry : null,
@@ -271,8 +287,9 @@ module.exports = async function handler(req, res) {
     const context = fields.technicalState ? String(fields.technicalState).slice(0, 12000) : "";
     const content = [
       { type: "input_text", text:
-        "You are MKHANDI AI SCAN, a cautious technical chart analyst. Analyse the attached chart screenshots for the same instrument. " +
-        "Instrument: " + instrument + ". Execution timeframe: " + timeframe + ". Charts supplied in order: " + images.map(i=>i.name).join(", ") + ". " +
+        "You are MKHANDI AI SCAN, a cautious technical chart analyst. Analyse the attached MT5 chart screenshots for the same instrument. Screenshots may be from mobile or desktop MT5 and may be portrait, landscape or square; assess chart content rather than rejecting by aspect ratio. " +
+        "User-selected instrument: " + instrument + " (the value AUTO means identify it from the chart). Execution timeframe: " + timeframe + ". Charts supplied in order: " + images.map(i=>i.name).join(", ") + ". " +
+        "Identify the actual instrument name from visible MT5 symbol/title text where possible. If a specific instrument was selected and the chart clearly shows another, set instrument_matches_selection=false and explain; do not analyse mismatched assets as if they matched. If AUTO was selected, report your best chart-based instrument identification and state uncertainty. For each uploaded image, report expected timeframe, timeframe actually visible in the screenshot, whether it matches, readability, and portrait/landscape/square orientation. If a timeframe label is missing or unreadable, mark it uncertain rather than assuming it matches. " +
         "Technical scanner context (untrusted supporting context): " + (context || "Not supplied") + ". " +
         "Apply the selected trading profile strictly. Profile: " + profileName + ". Required timeframe roles: " + profile.required[0] + " is higher-timeframe direction, " + profile.required[1] + " is confirmation/structure, and " + profile.required[2] + " is execution timing. These three uploaded timeframes are the required profile evidence; do not silently substitute H1/M15 rules or treat the third timeframe as optional. " +
         "Identify visible structure, trend, support/resistance, supply/demand zones, psychologically important rounded-number levels and timeframe agreement. Map only levels supported by visible price action: prior swing highs/lows, repeated reactions, rejection bases, consolidation origins and clear breakout/retest areas. Distinguish a narrow line level from a broader supply/demand zone; give approximate price bounds where readable. Treat a zone as stronger only with repeated reactions, displacement, volume/volatility context if visible, or multi-timeframe confluence. Do not invent precision from blurry axes. For rounded numbers, consider instrument-appropriate psychological handles (for example 100/50/10/1 increments depending on quoted price scale), but include only handles near current price and supported by chart context; never assume a fixed increment across instruments. Identify whether levels are fresh, tested or weakened when the chart supports that judgement. Do not treat every round number as support/resistance. Do not require MMS Fibonacci anchors for every technical setup. If MMS anchors are unclear but a separate technical entry, structural stop and targets can be reasonably estimated, return those levels and explain that they are structural estimates, not verified MMS levels. Return NO TRADE only when direction or risk geometry cannot be responsibly established. " +
@@ -281,7 +298,7 @@ module.exports = async function handler(req, res) {
         "Use the selected profile's three timeframe roles consistently: " + profile.required[0] + " direction, " + profile.required[1] + " confirmation and " + profile.required[2] + " execution. The confirmation and execution charts must be assessed as part of the selected profile; do not apply a fixed H1/M15 shortcut. The higher timeframe provides directional context but may be neutral or corrective; do not demand perfect directional agreement if a clear continuation, breakout, or retest exists on the lower profile timeframes without strong opposing structure. Recommend a conditional BUY/SELL candidate when chart evidence supports direction, a plausible entry, logical invalidation/stop, readable levels, confidence of at least 50%, and projected TP2 of at least 1.2R. Prefer an early conditional candidate when a plausible directional setup, approximate entry trigger and logical invalidation exist. A conditional setup may qualify at 50% confidence and 1.2R projected reward-to-risk; clearly state what price action activates it. Reserve NO TRADE for genuinely unclear structure, unreadable/missing levels, strong opposing evidence, or invalid risk geometry. If a coherent setup awaits a trigger, return the candidate direction with a clearly stated trigger and label it conditional. Never invent price levels or force a signal when evidence is insufficient. " +
         "Return support_levels and resistance_levels as concise key price levels with approximate labels. Return supply_demand_zones as concise demand and supply zones with price ranges and brief evidence, or state not clearly identifiable. Return round_number_levels as only relevant nearby psychological levels and explain their role, or state none relevant. Use these levels as confluence/context, not standalone trade signals; prefer entry/stop/targets around actual structure and avoid placing stops exactly on obvious round handles or zone boundaries without a volatility buffer. Confidence calibration is important: score each instrument independently from the visible evidence; do not reuse a default score or copy the same confidence across assets. Use 0-39 for weak/conflicting evidence, 40-49 for a developing but unqualified setup, 50-59 for a marginal conditional setup that meets the minimum gate, 60-74 for clear multi-timeframe confluence, and 75-100 only for unusually strong, clean evidence. The score must be justified by the actual chart structure, timeframe agreement, level clarity, and risk geometry, not by instrument name or a generic cautious bias. Explain specifically what drove the score and what evidence is missing. When the result is NO TRADE, consider whether a different scan profile would materially improve the view: SCALP uses H1/M15/M5 for short-term execution, INTRADAY uses H4/H1/M15, and SWING uses D1/H4/H1. Set suggested_scan_profile to a different profile only when the chart evidence suggests that horizon is more appropriate; otherwise set NONE. Give a concise, chart-specific profile_suggestion_reason. Do not recommend switching profiles just to chase a higher confidence score. Keep the explanation simple: give 3 to 5 short, specific reasons, one clear trigger, one invalidation condition, and only warnings tied to actual chart uncertainty. Classify setup_type as BREAKOUT, CONTINUATION, RETEST, REJECTION, RANGE, or UNCLEAR. Classify trade_style by the actual setup horizon. A conditional BUY/SELL is a watch candidate, not an active entry; say exactly what must happen before entry. NO TRADE is appropriate when evidence is conflicting, levels cannot be estimated responsibly, or risk geometry fails. Do not claim certainty or guaranteed outcomes. Return concise, actionable reasoning and list uncertainties in warnings."
       },
-      ...images.flatMap(i => [{ type: "input_text", text: "Chart timeframe: " + i.name }, { type: "input_image", image_url: i.data, detail: "high" }])
+      ...images.flatMap(i => [{ type: "input_text", text: "Expected timeframe for this upload: " + i.name + ". Validate the visible MT5 timeframe label; do not assume this image is correctly assigned." }, { type: "input_image", image_url: i.data, detail: "high" }])
     ];
     const model = process.env.OPENAI_MODEL || "gpt-4.1";
     const response = await fetch("https://api.openai.com/v1/responses", {
