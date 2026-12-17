@@ -222,6 +222,21 @@ function normalizeAndValidate(result, fields) {
   };
 }
 
+
+async function verifySupabaseAccessToken(token) {
+  const projectUrl = process.env.SUPABASE_URL || "https://xrthszxomclwrleezkem.supabase.co";
+  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_UeJC9UkWWeaFrbOPbyWDNA_2dJZzkD4";
+  if (!token || !publishableKey) throw Object.assign(new Error("Authentication is required. Please sign in again."), { status: 401 });
+  const response = await fetch(projectUrl + "/auth/v1/user", {
+    method: "GET",
+    headers: { "apikey": publishableKey, "Authorization": "Bearer " + token }
+  });
+  if (!response.ok) throw Object.assign(new Error("Your session is invalid or expired. Please sign in again."), { status: 401 });
+  const user = await response.json();
+  if (!user || !user.id || user.is_anonymous) throw Object.assign(new Error("A verified account session is required."), { status: 401 });
+  return user;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Origin", "*");
@@ -230,8 +245,12 @@ module.exports = async function handler(req, res) {
     return res.status(204).end();
   }
   if (req.method !== "POST") return send(res, 405, { error: "Use POST to upload chart screenshots." });
-  if (!process.env.OPENAI_API_KEY) return send(res, 503, { error: "OpenAI is not configured on this deployment. Add OPENAI_API_KEY in Vercel Project Settings → Environment Variables, then redeploy." });
   try {
+    const authHeader = String(req.headers.authorization || "");
+    const tokenMatch = /^Bearer\\s+(.+)$/i.exec(authHeader);
+    if (!tokenMatch) return send(res, 401, { error: "Please sign in to run an AI chart scan." });
+    await verifySupabaseAccessToken(tokenMatch[1].trim());
+    if (!process.env.OPENAI_API_KEY) return send(res, 503, { error: "OpenAI is not configured on this deployment. Add OPENAI_API_KEY in Vercel Project Settings → Environment Variables, then redeploy." });
     const body = await readBody(req);
     const fields = parseMultipart(body, req.headers["content-type"]);
     const chartNames = ["MN1", "W1", "D1", "H4", "H1", "M30", "M15", "M5", "M1"];
