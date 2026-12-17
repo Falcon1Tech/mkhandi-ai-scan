@@ -423,6 +423,110 @@ body{font-family:var(--mk-font-ui);color:var(--mk-text);-webkit-font-smoothing:a
 }
 </style>
 
+
+<style id="mk-desktop-dashboard-v1">
+/* Stage 3: dedicated desktop terminal. Mobile dashboard remains untouched. */
+@media(min-width:1000px){
+ html,body{background:#030711!important;overflow-x:hidden}
+ #mkhandiApp.app{width:100%!important;max-width:none!important;margin:0!important;padding:22px clamp(20px,2.5vw,48px) 36px!important}
+ #mkhandiApp>.top{display:flex!important;position:relative;z-index:5;max-width:none!important;margin:0 0 18px!important;padding:12px 20px!important;background:linear-gradient(105deg,#0b1425,#080e1b 65%,#11152b)!important;border:1px solid #29415f!important;border-radius:18px!important}
+ #mkhandiApp>.top:after{background:linear-gradient(90deg,#ff174b,#8b5cf6 45%,#159cff)!important}
+ #mkhandiApp>.top .drawerbtn{display:none!important}
+ #mkhandiApp>.top .brand .mark{background:#091426;border-color:#ff174b #159cff #159cff #ff174b}
+ #mkhandiApp>.top .brand h1{color:#f5f8ff}
+ #mkhandiApp>.top .online{background:#0b1b25;border:1px solid #1b795b;color:#c4ffe8}
+ #mkhandiApp>.layout{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;gap:20px!important;align-items:start!important;width:100%!important;max-width:none!important}
+ #mkhandiApp>.layout>.side{display:flex!important;position:sticky!important;top:18px!important;flex-direction:column!important;gap:9px!important;width:auto!important;height:calc(100vh - 62px)!important;min-height:580px!important;overflow:auto!important;padding:18px 13px!important;border:1px solid #273b58!important;border-top:3px solid #ff174b!important;border-radius:20px!important;background:linear-gradient(180deg,#0c1729,#070d19)!important;box-shadow:0 16px 42px #0007!important}
+ #mkhandiApp>.layout>.side:before{content:"MKHANDI  /  NAVIGATION";display:block;padding:7px 10px 18px;color:#8499b7;font-size:10px;font-weight:950;letter-spacing:1.6px}
+ #mkhandiApp .side .nav{display:flex!important;align-items:center!important;min-height:52px!important;padding:13px 15px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#c7d4e8!important;font-size:14px!important;font-weight:850!important;text-align:left!important}
+ #mkhandiApp .side .nav:hover{background:#14243a!important;border-color:#29415f!important}
+ #mkhandiApp .side .nav.active{background:linear-gradient(100deg,#e90c40,#9f092f)!important;border-color:#ff5275!important;color:#fff!important;box-shadow:0 7px 24px #ff174b35!important}
+ #mkhandiApp>.layout>.main{min-width:0!important;width:100%!important}
+ #mkhandiApp .main>.view{display:none!important;width:100%!important;max-width:none!important;margin:0!important}
+ #mkhandiApp .main>.view.active{display:block!important}
+ #mkhandiApp #dashboard>.mk-home{display:none!important}
+ #mkhandiApp .mk-desktop-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:230px;overflow:hidden;padding:30px clamp(24px,3vw,48px);border:1px solid #31547b;border-radius:22px;background:radial-gradient(ellipse at 82% 42%,#103d6977,transparent 38%),radial-gradient(ellipse at 10% 110%,#a20e3c55,transparent 45%),linear-gradient(110deg,#0a1426,#090d1a 62%,#11132a);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff12}
+ #mkhandiApp .mk-desktop-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 48%,#159cff0b 49%,transparent 68%)}
+ #mkhandiApp .mk-desktop-hero-copy{position:relative;z-index:2}
+ #mkhandiApp .mk-desktop-eyebrow{display:flex;align-items:center;gap:9px;color:#a9c4e8;font-size:10px;font-weight:950;letter-spacing:2px}
+ #mkhandiApp .mk-desktop-eyebrow span,.mk-panel-live i{width:8px;height:8px;border-radius:50%;background:#19d48a;box-shadow:0 0 12px #19d48a}
+ #mkhandiApp .mk-desktop-hero h1{margin:15px 0 7px;font-size:clamp(34px,3vw,54px);font-weight:950;letter-spacing:-2px}
+ #mkhandiApp .mk-desktop-hero h1 em{font-style:normal;color:#ff315d;text-shadow:0 0 24px #ff174b44}
+ #mkhandiApp .mk-desktop-hero p{margin:0;color:#b5c6df;font-size:clamp(14px,1.2vw,18px)}
+ #mkhandiApp .mk-desktop-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+ #mkhandiApp .mk-desktop-hero-actions .btn{min-height:44px;padding:11px 17px}
+ #mkhandiApp .mk-desktop-hero-art{position:relative;flex:0 0 38%;height:180px;min-width:250px}
+ #mkhandiApp .mk-hero-orbit{position:absolute;right:10%;top:50%;width:160px;height:160px;transform:translateY(-50%);display:grid;place-items:center;border:2px solid transparent;border-radius:50%;background:linear-gradient(#07101f,#07101f) padding-box,linear-gradient(140deg,#ff174b,#8b5cf6,#159cff) border-box;box-shadow:0 0 42px #159cff2b,0 0 35px #ff174b20}
+ #mkhandiApp .mk-hero-orbit b{font-size:35px;letter-spacing:-3px;color:#eff7ff;text-shadow:0 0 18px #159cff}
+ #mkhandiApp .mk-hero-orbit i{position:absolute;bottom:47px;width:13px;border-radius:3px;background:#ff315d;box-shadow:0 0 12px #ff174b}
+ #mkhandiApp .mk-hero-orbit i:nth-child(1){height:48px;left:42px}
+ #mkhandiApp .mk-hero-orbit i:nth-child(2){height:76px;left:72px;background:#f4f7ff;box-shadow:0 0 12px #fff}
+ #mkhandiApp .mk-hero-orbit i:nth-child(3){height:58px;left:102px;background:#159cff;box-shadow:0 0 12px #159cff}
+ #mkhandiApp .mk-hero-chart{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;opacity:.45}
+ #mkhandiApp .mk-hero-chart span{width:8px;border-radius:5px 5px 0 0;background:linear-gradient(#38c8ff,#1763b9);box-shadow:0 0 14px #159cff}
+ #mkhandiApp .mk-hero-chart span:nth-child(1){height:24%}#mkhandiApp .mk-hero-chart span:nth-child(2){height:38%}#mkhandiApp .mk-hero-chart span:nth-child(3){height:31%}#mkhandiApp .mk-hero-chart span:nth-child(4){height:55%}#mkhandiApp .mk-hero-chart span:nth-child(5){height:48%}#mkhandiApp .mk-hero-chart span:nth-child(6){height:68%}#mkhandiApp .mk-hero-chart span:nth-child(7){height:62%}#mkhandiApp .mk-hero-chart span:nth-child(8){height:82%}#mkhandiApp .mk-hero-chart span:nth-child(9){height:96%}
+ #mkhandiApp .mk-desktop-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:15px 0}
+ #mkhandiApp .mk-desktop-action{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:142px;padding:18px;border:1px solid #2b4567;border-radius:17px;background:linear-gradient(145deg,#101d32,#091321);color:#f3f7ff;text-align:left;box-shadow:0 10px 28px #0003;transition:transform .18s,border-color .18s,box-shadow .18s}
+ #mkhandiApp .mk-desktop-action:hover{transform:translateY(-3px);border-color:#4e83b6;box-shadow:0 14px 32px #0006}
+ #mkhandiApp .mk-action-icon{font-size:30px;font-weight:900;color:#ff315d}
+ #mkhandiApp .mk-action-watch .mk-action-icon{color:#159cff}#mkhandiApp .mk-action-history .mk-action-icon{color:#a78bfa}#mkhandiApp .mk-action-settings .mk-action-icon{color:#c5d6ed}
+ #mkhandiApp .mk-desktop-action b{font-size:18px}#mkhandiApp .mk-desktop-action small{font-size:12px;color:#9fb2cd}
+ #mkhandiApp .mk-desktop-action>i{position:absolute;right:17px;bottom:16px;color:#9eb5d4;font-style:normal;font-size:20px}
+ #mkhandiApp .dashboard-top{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(220px,.7fr) minmax(170px,.55fr)!important;gap:12px!important;min-height:100px!important;margin:0 0 14px!important;padding:15px 18px!important;border:1px solid #2c4565!important;border-radius:17px!important;background:linear-gradient(110deg,#0c182b,#10162a)!important;box-shadow:0 10px 28px #0004!important}
+ #mkhandiApp .dashboard-top:before,#mkhandiApp .dashboard-top:after{display:none!important}
+ #mkhandiApp .dash-welcome h2{font-size:20px!important}
+ #mkhandiApp .dash-welcome p{color:#a9bad2!important}
+ #mkhandiApp .dash-status,#mkhandiApp .dash-online{background:#0a1424!important;border:1px solid #263e5e!important;border-radius:13px!important;padding:12px!important}
+ #mkhandiApp .dash-status small{color:#91a6c3!important}
+ #mkhandiApp .dash-kpis{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:10px!important;margin-bottom:14px!important}
+ #mkhandiApp .dash-kpi{min-width:0!important;padding:14px!important;border:1px solid #2a4262!important;border-radius:14px!important;background:linear-gradient(145deg,#101d31,#0a1423)!important;box-shadow:0 9px 25px #0003!important}
+ #mkhandiApp .dash-kpi span{font-size:11px!important;color:#9db2d0!important}
+ #mkhandiApp .dash-kpi>b{font-size:25px!important;color:#f4f7ff!important}
+ #mkhandiApp .kpi-foot{font-size:10px!important;color:#8299b9!important}
+ #mkhandiApp .dash-layout{display:none!important}
+ #mkhandiApp .mk-desktop-data-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}
+ #mkhandiApp .mk-desktop-data-grid .dash-card{min-width:0;padding:16px;border:1px solid #2a4262;border-radius:17px;background:linear-gradient(145deg,#0e1a2c,#091321);box-shadow:0 12px 30px #0004}
+ #mkhandiApp .mk-desktop-data-grid .dash-card-head{display:flex;align-items:center;gap:12px}
+ #mkhandiApp .mk-desktop-data-grid .dash-card-head h3{flex:1;font-size:16px}
+ #mkhandiApp .mk-panel-live{display:flex;align-items:center;gap:7px;color:#8fe8c3;font-size:9px;font-weight:950;letter-spacing:1px}
+ #mkhandiApp .mk-dashboard-watchlist{display:grid;gap:0;margin-top:12px}
+ #mkhandiApp .mk-dashboard-market{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(100px,.8fr) 88px;gap:12px;align-items:center;padding:13px 3px;border-bottom:1px solid #21334d;font-size:12px}
+ #mkhandiApp .mk-dashboard-market:last-child{border-bottom:0}
+ #mkhandiApp .mk-dashboard-market b{color:#edf4ff;font-size:12px}
+ #mkhandiApp .mk-dashboard-market small{display:block;margin-top:3px;color:#879bb8;font-size:10px}
+ #mkhandiApp .mk-dashboard-market strong{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+ #mkhandiApp .mk-market-state{justify-self:end;border-radius:20px;padding:5px 8px;background:#17263a;color:#a8bad3;font-size:9px;font-weight:900}
+ #mkhandiApp .mk-market-state.live{background:#0b342b;color:#83f0c3}
+ #mkhandiApp .mk-market-state.wait{background:#352719;color:#ffd08a}
+ #mkhandiApp .mk-desktop-recent-panel .dash-table-wrap{overflow:auto;margin-top:12px}
+ #mkhandiApp .mk-desktop-recent-panel .dash-table{min-width:580px}
+ #mkhandiApp .mk-desktop-recent-panel .dash-table th{color:#8fa6c5}
+ #mkhandiApp .mk-desktop-recent-panel .dash-table td{color:#dce7f7}
+ #mkhandiApp .dash-lower{margin-top:14px}
+ #mkhandiApp .dash-card{background:#0d192a!important;border:1px solid #263d5b!important;border-radius:16px!important;color:#edf4ff!important}
+ #mkhandiApp .dash-card h3{color:#edf4ff!important}
+ #mkhandiApp .dash-card .muted,.dash-card .note{color:#91a5c0!important}
+ #mkhandiApp .dash-table{color:#eaf2ff!important}
+ #mkhandiApp .dash-table th{color:#91a5c0!important}
+ #mkhandiApp .mk-bottom-nav{display:none!important}
+}
+@media(min-width:1000px) and (max-width:1250px){
+ #mkhandiApp>.layout{grid-template-columns:218px minmax(0,1fr)!important}
+ #mkhandiApp .dashboard-top{grid-template-columns:1fr 1fr!important}
+ #mkhandiApp .dash-online{grid-column:1/-1}
+ #mkhandiApp .dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #mkhandiApp .mk-desktop-data-grid{grid-template-columns:1fr}
+ #mkhandiApp .mk-desktop-hero-art{flex-basis:30%}
+}
+@media(min-width:1000px) and (max-height:800px){
+ #mkhandiApp>.layout>.side{height:calc(100vh - 54px)!important;min-height:520px!important}
+ #mkhandiApp .mk-desktop-hero{min-height:190px;padding-top:22px;padding-bottom:22px}
+ #mkhandiApp .mk-desktop-hero-art{height:145px}
+ #mkhandiApp .mk-hero-orbit{width:132px;height:132px}
+}
+@media(max-width:999px){#mkhandiApp .mk-desktop-hero,#mkhandiApp .mk-desktop-actions,#mkhandiApp .mk-desktop-data-grid{display:none!important}}
+</style>
+
 </head><body>
 <section id="mkAuthGate" hidden aria-hidden="true"></section>
 <style>#mkAuthGate{display:none!important}</style>
@@ -453,6 +557,16 @@ body{font-family:var(--mk-font-ui);color:var(--mk-text);-webkit-font-smoothing:a
   <button class="mk-home-card mk-settings" onclick="show('settings')"><svg class="mk-card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m26 5 12 0 2 7 6 3 7-3 7 10-5 6v7l5 6-7 10-7-3-6 3-2 7H26l-2-7-6-3-7 3-7-10 5-6v-7l-5-6 7-10 7 3 6-3z" transform="translate(0 0) scale(.9) translate(3 3)" fill="currentColor"/><circle cx="32" cy="32" r="10" fill="#0a1425" stroke="currentColor" stroke-width="5"/></svg><strong>Settings</strong><small>Preferences & account</small><i>→</i></button>
  </div>
 </section>
+<section class="mk-desktop-hero" aria-label="MKHANDI AI Scan trading intelligence">
+ <div class="mk-desktop-hero-copy"><div class="mk-desktop-eyebrow"><span></span> TRADING INTELLIGENCE PLATFORM</div><h1>MKHANDI <em>AI SCAN</em></h1><p>Scan. Analyse. Confirm. Trade with intelligence.</p><div class="mk-desktop-hero-actions"><button class="btn red" onclick="show('scan')">＋ Start a chart scan</button><button class="btn" onclick="show('scanner')">View live markets ↗</button></div></div>
+ <div class="mk-desktop-hero-art" aria-hidden="true"><div class="mk-hero-orbit"><i></i><i></i><i></i><b>MK</b></div><div class="mk-hero-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+</section>
+<div class="mk-desktop-actions" aria-label="Quick actions">
+ <button class="mk-desktop-action mk-action-scan" onclick="show('scan')"><span class="mk-action-icon">⌗</span><b>Scan Charts</b><small>Upload and analyse with AI</small><i>↗</i></button>
+ <button class="mk-desktop-action mk-action-watch" onclick="show('scanner')"><span class="mk-action-icon">▥</span><b>Watchlist</b><small>Monitor live markets</small><i>↗</i></button>
+ <button class="mk-desktop-action mk-action-history" onclick="show('history')"><span class="mk-action-icon">◷</span><b>History</b><small>Review previous scans</small><i>↗</i></button>
+ <button class="mk-desktop-action mk-action-settings" onclick="show('settings')"><span class="mk-action-icon">⚙</span><b>Settings</b><small>Preferences and account</small><i>↗</i></button>
+</div>
 <div class="dashboard-top">
  <div class="dash-welcome"><div class="dash-icon">◉</div><div><h2>Hello, MKHANDI Trader</h2><p>AI-powered market analysis, locked signals and locally recorded performance.</p></div></div>
  <div class="dash-status"><div class="dash-icon">◉</div><div><small>MARKET STATUS</small><b id="dashMarketStatus">Waiting for market feed</b><small id="dashMarketSub">enable the Live Market Scanner to connect</small></div></div>
@@ -471,6 +585,10 @@ body{font-family:var(--mk-font-ui);color:var(--mk-text);-webkit-font-smoothing:a
  
  <section class="dash-card dash-sentiment"><div class="dash-card-head"><h3>Traders Right Now</h3><small>Live signal distribution</small></div><div id="dashSentiment" class="dash-list"><div class="dash-empty">Direction shares will appear when live signals are available. No trader-community sentiment feed is connected.</div></div><div class="note">This panel reflects MKHANDI signal directions, not external trader activity.</div></section>
  <section class="dash-card"><div class="dash-card-head"><h3>Daily Signals</h3><button class="smallbtn" onclick="show('performance')">View history →</button></div><small class="muted" id="dashTodayDate"></small><div class="dash-daily" id="dashDaily" style="margin-top:10px"><div class="mini"><b>0</b><span>Published</span></div><div class="mini"><b>0</b><span>Wins</span></div><div class="mini"><b>0</b><span>Losses</span></div><div class="mini"><b>0</b><span>Breakeven</span></div><div class="mini"><b>—</b><span>Win Rate</span></div></div><button class="dash-action" style="margin-top:10px" onclick="show('performance')">View Full Performance →</button></section>
+</div>
+<div class="mk-desktop-data-grid">
+ <section class="dash-card mk-desktop-watch-panel"><div class="dash-card-head"><h3>Market Watchlist</h3><span class="mk-panel-live"><i></i> LIVE FEED</span><button class="smallbtn" onclick="show('scanner')">Manage →</button></div><div id="mkDashboardWatchlist" class="mk-dashboard-watchlist"><div class="dash-empty">Live market prices will appear here when the scanner is connected.</div></div></section>
+ <section class="dash-card mk-desktop-recent-panel"><div class="dash-card-head"><h3>Recent Signals</h3><button class="smallbtn" onclick="show('signals')">View all →</button></div><div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Market</th><th>Direction</th><th>Entry</th><th>Stop Loss</th><th>TP2</th><th>Status</th></tr></thead><tbody id="mkDashboardRecent"><tr><td colspan="6">No signal history recorded yet.</td></tr></tbody></table></div></section>
 </div>
 <div class="dash-lower">
  <section class="dash-card"><div class="dash-card-head"><h3>Recent Signals</h3><button class="smallbtn" onclick="show('signals')">View all signals →</button></div><div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Date</th><th>Time</th><th>Market</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP2</th><th>R:R</th><th>Status</th><th>Outcome</th></tr></thead><tbody id="dashRecent"><tr><td colspan="10">No signal history recorded yet.</td></tr></tbody></table></div></section>
@@ -1193,6 +1311,13 @@ function renderDashboardOverview(){
  const today=new Date();const todayRows=rows.filter(x=>{const t=Number(x.createdAt||x.updatedAt||0);if(!t)return false;const dt=new Date(t);return dt.toDateString()===today.toDateString()});const tw=todayRows.filter(isWin).length,tl=todayRows.filter(isLoss).length,tbe=todayRows.filter(isBE).length,tc=tw+tl+tbe;const daily=$('dashDaily');if(daily)daily.innerHTML=`<div class="mini"><b>${todayRows.length}</b><span>Published</span></div><div class="mini"><b>${tw}</b><span>Wins</span></div><div class="mini"><b>${tl}</b><span>Losses</span></div><div class="mini"><b>${tbe}</b><span>Breakeven</span></div><div class="mini"><b>${tc?Math.round(tw/tc*100)+'%':'—'}</b><span>Win Rate</span></div>`;
  const recent=$('dashRecent');if(recent)recent.innerHTML=rows.length?rows.slice(0,8).map(x=>{const o=x.outcome||'OPEN',dir=x.direction||'—',cls=dir==='BUY'?'buy':'sell',stamp=x.createdAt?new Date(x.createdAt):null,date=stamp?stamp.toLocaleDateString():'—',time=stamp?stamp.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—';const rr=x.riskReward??x.rr;return `<tr><td>${date}</td><td>${time}</td><td>${esc(x.name||'—')}</td><td><span class="dash-badge ${cls}">${esc(dir)}</span></td><td>${x.entry!=null?formatPrice(x.entry):'—'}</td><td>${x.invalidation!=null?formatPrice(x.invalidation):'—'}</td><td>${x.tp2!=null?formatPrice(x.tp2):'—'}</td><td>${rr!=null?esc(rr)+'x':'—'}</td><td><span class="dash-badge ${o==='OPEN'?'open':cls}">${esc(o==='OPEN'?'LOCKED':o)}</span></td><td>${isWin(x)?'+WIN':isLoss(x)?'LOSS':isBE(x)?'BREAKEVEN':'—'}</td></tr>`}).join(''):'<tr><td colspan="10">No signal history recorded yet. New locked signals will appear here.</td></tr>';
  renderDashboardActivity();
+ renderDashboardWatchlist(rows);
+}
+function renderDashboardWatchlist(signalRows=[]){
+ const host=$('mkDashboardWatchlist'),recent=$('mkDashboardRecent');if(!host)return;
+ const names=golden.slice(0,5);
+ host.innerHTML=names.map(name=>{const d=market[name]||{},lock=d.signalLock?.active?d.signalLock:null,sig=d.signal||null,dir=lock?.direction||sig?.action||'WAIT',price=d.price!=null?formatPrice(d.price):'—',state=d.state==='LIVE'?'LIVE':d.state||'WAITING',cls=state==='LIVE'?'live':'wait';return `<div class="mk-dashboard-market"><div><b>${esc(name)}</b><small>${lock?esc(dir)+' · '+(lock.score!=null?esc(lock.score)+'% confidence':'LOCKED SIGNAL'):sig?esc(dir)+' · Monitoring':'Market feed status'}</small></div><strong>${esc(price)}</strong><span class="mk-market-state ${cls}">${esc(state)}</span></div>`}).join('')||'<div class="dash-empty">Your watchlist is empty. Open Watchlist to add markets.</div>';
+ if(recent){recent.innerHTML=signalRows.length?signalRows.slice(0,6).map(x=>{const dir=x.direction||'—',status=x.outcome||'OPEN',cls=dir==='BUY'?'buy':'sell';return `<tr><td>${esc(x.name||'—')}</td><td><span class="dash-badge ${cls}">${esc(dir)}</span></td><td>${x.entry!=null?formatPrice(x.entry):'—'}</td><td>${x.invalidation!=null?formatPrice(x.invalidation):'—'}</td><td>${x.tp2!=null?formatPrice(x.tp2):'—'}</td><td>${esc(status)}</td></tr>`}).join(''):'<tr><td colspan="6">No qualified signal history yet. MKHANDI will show real signals here when available.</td></tr>'}
 }
 function renderWatchIntelligence(){renderDashboardOverview()}
 function renderLab(){const render=(arr,sel)=>arr.map(c=>{const on=sel.includes(c.name);return `<div class="row candidate"><span><b>${esc(c.name)}</b><span class="muted">${on?'Selected':'Available'}</span></span><button class="toggle ${on?'on':''}" onclick="toggleLab(${JSON.stringify(c.name)})">${on?'REMOVE':'ADD'}</button></div>`}).join('');$('secondaryList').innerHTML=render(SECONDARY_CATALOG,labSecondary);const all=[...labSecondary];$('labState').innerHTML=all.length?all.map(n=>{const d=market[n]||{};return `<div class="row"><b>${esc(n)}</b><span>${esc(d.state||'SELECTED')} · ${d.price?formatPrice(d.price):'Awaiting live data'}${d.signal?' · '+esc(d.signal.action||'WAIT'):''}</span></div>`}).join(''):'<div class="row">Select secondary markets above.</div>'}
