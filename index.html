@@ -100,6 +100,21 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
 /* MKHANDI responsive signal console */
 @media(max-width:700px){.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.profile-card{min-height:0;padding:11px 8px;border-radius:13px}.profile-card strong{font-size:12px;letter-spacing:.5px}.profile-card small{display:none}.profile-card .profile-tfs{margin-top:5px;font-size:9px;line-height:1.3;white-space:normal}.profile-card.selected{box-shadow:0 0 0 1px var(--profile-accent) inset,0 0 14px color-mix(in srgb,var(--profile-accent) 24%,transparent)}}
 .profile-card{position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}.profile-card:after{content:"";position:absolute;right:-35px;bottom:-55px;width:100px;height:100px;border-radius:50%;background:var(--profile-accent);opacity:.09;filter:blur(23px);pointer-events:none}.signal-manager-card{border:1px solid #2b4568;border-radius:17px;background:linear-gradient(145deg,#101e34,#091426);padding:16px;margin:12px 0;box-shadow:0 12px 28px #02081555}.signal-manager-card .signal-record-top{margin-bottom:12px}.signal-manager-card .signal-record-grid{margin:12px 0}.signal-manager-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.signal-manager-tools label{display:grid;gap:5px;color:#9fb4d1;font-size:11px;font-weight:800}.signal-manager-tools select,.signal-manager-tools button{min-width:0;width:100%;border:1px solid #385779;background:#0a172b;color:#eef5ff;border-radius:10px;padding:10px;font:inherit;font-size:12px}.signal-manager-tools button{background:linear-gradient(110deg,#087ed0,#0754b2);font-weight:850}.signal-manager-card .signal-record-meta{line-height:1.5}.signal-manager-card .signal-tag{white-space:nowrap}@media(max-width:700px){.signal-manager-card{padding:13px}.signal-manager-tools{grid-template-columns:1fr 1fr}}
+
+/* High-contrast signal presentation: keep the futuristic dark surface, make every signal detail easy to read. */
+.signal-manager-card{color:#f8fbff;border-color:#4d719b;background:linear-gradient(145deg,#142b49,#0d1d34);box-shadow:0 12px 28px #02081566,inset 0 1px #ffffff12}
+.signal-manager-card .signal-record-title{color:#ffffff;font-size:16px;text-shadow:0 1px 8px #0005}
+.signal-manager-card .signal-record-meta{color:#d5e4f7}
+.signal-manager-card .signal-record-grid div{background:#eaf2fc;border:1px solid #c5d7ed}
+.signal-manager-card .signal-record-grid small{color:#49617f}
+.signal-manager-card .signal-record-grid strong{color:#10294e}
+.signal-manager-tools label{color:#f0f6ff}
+.signal-manager-tools select,.signal-manager-tools button{color:#ffffff;border-color:#557ba7;background:#102947}
+.signal-manager-tools button{background:linear-gradient(110deg,#087ed0,#0754b2);border-color:#2b9ee8}
+.signal-manager-card .signal-tag{font-weight:950;box-shadow:0 0 0 1px #ffffff18}
+.signal-action{border-color:#278d79;background:linear-gradient(145deg,#102e32,#0a1728)}
+.signal-action .a-icon{color:#34e0b0;text-shadow:0 0 20px #34e0b088}
+@media(min-width:901px){.actions{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -151,6 +166,7 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
     <section class="actions">
       <button class="action" data-page="scan"><span class="a-icon">▣</span><strong>Scan Charts</strong><small>Upload &amp; analyse with AI</small><span class="go">➜</span></button>
       <button class="action" data-page="watchlist"><span class="a-icon">▥</span><strong>Watchlist</strong><small>Monitor markets &amp; signals</small><span class="go" style="background:#0799ed">➜</span></button>
+      <button class="action signal-action" data-page="signals"><span class="a-icon">⌁</span><strong>Signals</strong><small>Manage saved setups &amp; status</small><span class="go" style="background:#19b981">➜</span></button>
       <button class="action" data-page="history"><span class="a-icon">◷</span><strong>History</strong><small>View past scans &amp; results</small><span class="go" style="background:#8754e8">➜</span></button>
       <button class="action" data-page="settings"><span class="a-icon">⚙</span><strong>Settings</strong><small>Preferences &amp; account</small><span class="go" style="background:#405674">➜</span></button>
     </section>
