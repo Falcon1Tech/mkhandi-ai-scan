@@ -282,15 +282,22 @@ function signalShareText(data){
  const asset=data.instrument_identification||data.instrument||document.getElementById("scanInstrument").value||"Market";
  const direction=String(data.recommendation||"NO TRADE").toUpperCase();
  const profile=String(data.trade_style||activeProfile||"").toUpperCase();
- const lines=["MKHANDI AI SCAN",asset+" · "+profile,"DECISION: "+direction,"BIAS: "+val(data.overall_bias),"CONFIDENCE: "+val(data.confidence)+"%","ENTRY: "+val(data.entry),"STOP LOSS: "+val(data.stop_loss),"TP1: "+val(data.take_profit_1),"TP2: "+val(data.take_profit_2),"RISK / REWARD: "+val(data.risk_reward)];
- if(data.pending_order_type&&String(data.pending_order_type).toUpperCase()!=="NONE")lines.push("ORDER: "+String(data.pending_order_type).toUpperCase()+(data.pending_order_price!=null?" @ "+data.pending_order_price:""));
- if(data.recommended_entries!=null)lines.push("SUGGESTED ENTRIES: "+data.recommended_entries);
- if(data.recommended_lot_size!=null)lines.push("LOT SIZE: "+data.recommended_lot_size);
- if(data.position_sizing_guidance)lines.push("RISK PLAN: "+data.position_sizing_guidance);
+ const confidence=Number(data.confidence);
+ let strength={emoji:"👀",label:"WATCH CAREFULLY"};
+ if(direction==="NO TRADE")strength={emoji:"⛔",label:"NO TRADE"};
+ else if(Number.isFinite(confidence)&&confidence>=80)strength={emoji:"🔥",label:"VERY STRONG"};
+ else if(Number.isFinite(confidence)&&confidence>=70)strength={emoji:"💪",label:"STRONG"};
+ else if(Number.isFinite(confidence)&&confidence>=60)strength={emoji:"⚡",label:"MODERATE"};
+ const directionEmoji=direction==="BUY"?"📈":direction==="SELL"?"📉":"⛔";
+ const lines=["📊 MKHANDI AI SCAN","",asset+" · "+profile,directionEmoji+" DECISION: "+direction,"🧭 MARKET BIAS: "+val(data.overall_bias),"🎯 CONFIDENCE: "+val(data.confidence)+"%"," "+strength.emoji+" SIGNAL STRENGTH: "+strength.label,"","💰 ENTRY: "+val(data.entry),"🛑 STOP LOSS: "+val(data.stop_loss),"✅ TP1: "+val(data.take_profit_1),"🚀 TP2: "+val(data.take_profit_2),"⚖️ RISK / REWARD: "+val(data.risk_reward)];
+ if(data.pending_order_type&&String(data.pending_order_type).toUpperCase()!=="NONE")lines.push("📌 ORDER: "+String(data.pending_order_type).toUpperCase()+(data.pending_order_price!=null?" @ "+data.pending_order_price:""));
+ if(data.recommended_entries!=null)lines.push("➕ SUGGESTED ENTRIES: "+data.recommended_entries);
+ if(data.recommended_lot_size!=null)lines.push("📦 LOT SIZE: "+data.recommended_lot_size);
+ if(data.position_sizing_guidance)lines.push("🛡️ RISK PLAN: "+data.position_sizing_guidance);
  const profit=data.potential_profit??data.estimated_profit??data.expected_profit;
- if(profit!=null)lines.push("POTENTIAL PROFIT: "+profit);
- if(data.actual_profit!=null)lines.push("RECORDED P/L: "+data.actual_profit);
- lines.push("Educational analysis only · Confirm risk and execution on your MT5 account.");
+ if(profit!=null)lines.push("💵 POTENTIAL PROFIT: "+profit);
+ if(data.actual_profit!=null)lines.push("🏁 RECORDED P/L: "+data.actual_profit);
+ lines.push("","Trade responsibly. Confirm risk and execution on your MT5 account.");
  return lines.join("\n");
 }
 function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines=2){const words=String(text).split(/\s+/);let line="",n=0;for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;n++;if(n>=maxLines-1)break}else line=test}if(line){if(n>=maxLines-1&&ctx.measureText(line).width>maxWidth){while(line.length&&ctx.measureText(line+"…").width>maxWidth)line=line.slice(0,-1);line+="…"}ctx.fillText(line,x,y)}return y+lineHeight}
