@@ -92,11 +92,11 @@ const outputSchema = {
     recommended_entries: { type: "integer", minimum: 0, maximum: 3 },
     position_sizing_guidance: { type: "string" },
     executionTimeframe: { type: "string" },
-    trade_style: { type: "string", enum: ["SCALP", "INTRADAY", "SWING"] },
+    trade_style: { type: "string", enum: ["SNIPER", "SCALP", "INTRADAY", "SWING"] },
     recommendation: { type: "string", enum: ["BUY", "SELL", "NO TRADE"] },
     overall_bias: { type: "string", enum: ["BULLISH", "BEARISH", "NEUTRAL"] },
     confidence: { type: "number", minimum: 0, maximum: 100 },
-    suggested_scan_profile: { type: "string", enum: ["SCALP", "INTRADAY", "SWING", "NONE"] },
+    suggested_scan_profile: { type: "string", enum: ["SNIPER", "SCALP", "INTRADAY", "SWING", "NONE"] },
     profile_suggestion_reason: { type: "string" },
     setup_type: { type: "string", enum: ["BREAKOUT", "CONTINUATION", "RETEST", "REJECTION", "RANGE", "UNCLEAR"] },
     use_mms_fibonacci: { type: "boolean" },
@@ -208,7 +208,7 @@ function normalizeAndValidate(result, fields) {
   warnings = [...new Set(warnings)].slice(0, 5);
   const selectedTF = String(fields.executionTimeframe || result.executionTimeframe || "M15").toUpperCase();
   const requestedStyle = String(fields.timeframeProfile || "").toUpperCase();
-  const tradeStyle = ["SCALP","INTRADAY","SWING"].includes(requestedStyle) ? requestedStyle : (["M1","M5","M15"].includes(selectedTF) ? "SCALP" : (["H4","D1","W1","MN1"].includes(selectedTF) ? "SWING" : "INTRADAY"));
+  const tradeStyle = ["SNIPER","SCALP","INTRADAY","SWING"].includes(requestedStyle) ? requestedStyle : (["M1","M5","M15"].includes(selectedTF) ? "SCALP" : (["H4","D1","W1","MN1"].includes(selectedTF) ? "SWING" : "INTRADAY"));
   // A rejected setup must never expose executable-looking entry/SL/TP figures in the primary trade cards.
   // Keep any conditional roadmap only in the explicitly labelled tentative-plan fields.
   const approvedTrade = recommendation !== "NO TRADE" && !chartMismatch;
@@ -237,7 +237,7 @@ function normalizeAndValidate(result, fields) {
     tp1: approvedTrade ? tp1 : null,
     tp2: approvedTrade ? tp2 : null,
     setup_type: result.setup_type || (recommendation === "NO TRADE" ? "UNCLEAR" : "CONTINUATION"),
-    suggested_scan_profile: recommendation === "NO TRADE" ? (["SCALP","INTRADAY","SWING"].includes(result.suggested_scan_profile) && result.suggested_scan_profile !== tradeStyle ? result.suggested_scan_profile : "NONE") : "NONE",
+    suggested_scan_profile: recommendation === "NO TRADE" ? (["SNIPER","SCALP","INTRADAY","SWING"].includes(result.suggested_scan_profile) && result.suggested_scan_profile !== tradeStyle ? result.suggested_scan_profile : "NONE") : "NONE",
     profile_suggestion_reason: recommendation === "NO TRADE" ? String(result.profile_suggestion_reason || "The current timeframe combination did not provide a clearer alternative profile.") : "",
     gate_status: recommendation === "NO TRADE" ? "NO TRADE · WAIT FOR BETTER EVIDENCE" : "CANDIDATE · MANUAL CONFIRMATION REQUIRED",
     reasoning: [...new Set(reasons)].map((text, index) => ({ label: "Reason " + (index + 1), value: text })),
@@ -281,6 +281,7 @@ module.exports = async function handler(req, res) {
     const fields = parseMultipart(body, req.headers["content-type"]);
     const chartNames = ["MN1", "W1", "D1", "H4", "H1", "M30", "M15", "M5", "M1"];
     const profiles = {
+      SNIPER: { required: ["M1", "M5", "M15"], execution: "M1", horizon: "SNIPER" },
       SCALP: { required: ["H1", "M15", "M5"], execution: "M5", horizon: "SCALP" },
       INTRADAY: { required: ["H4", "H1", "M15"], execution: "M15", horizon: "INTRADAY" },
       SWING: { required: ["D1", "H4", "H1"], execution: "H4", horizon: "SWING" }
