@@ -115,6 +115,32 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
 .signal-action{border-color:#278d79;background:linear-gradient(145deg,#102e32,#0a1728)}
 .signal-action .a-icon{color:#34e0b0;text-shadow:0 0 20px #34e0b088}
 @media(min-width:901px){.actions{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* High-contrast mobile scan analysis readability */
+#scanResults .result-summary{color:#e5efff;font-size:15px;font-weight:650;line-height:1.6}
+#scanResults .results-shell>p,#scanResultDetails p,#scanResultDetails li{color:#f0f5ff;font-size:16px;font-weight:550;line-height:1.72}
+#scanResultDetails h4{color:#72caff;font-size:18px;font-weight:900;letter-spacing:.15px;margin:24px 0 8px;text-shadow:0 0 14px #36aaff30}
+#scanResultDetails strong{color:#fff;font-weight:850}
+#scanResultDetails ul{padding-left:23px;margin:8px 0 14px}
+#scanResultDetails li{padding:3px 0}
+#scanResultDetails .chart-validation{border-color:#47749c;background:linear-gradient(135deg,#102b45,#0b1b30);padding:13px;border-radius:12px;margin:9px 0}
+#scanResultDetails .chart-validation strong{color:#a8ddff;font-size:15px}
+#scanResultDetails .chart-validation small{display:block;color:#e0edff;font-size:13px;font-weight:600;line-height:1.55;margin-top:5px}
+#scanResultDetails .chart-validation.bad{border-color:#ff6b86;background:linear-gradient(135deg,#3a1a2b,#171426)}
+#scanResultDetails .chart-validation.bad strong{color:#ff9eb2}
+#scanResults .result-cell span{color:#c4d8f4;font-size:11px}
+#scanResults .result-cell strong{color:#fff}
+#scanPage:has(.profile-card[data-profile="SNIPER"].selected) #scanResultDetails h4{color:#d0aaff;text-shadow:0 0 14px #b78cff55}
+#scanPage:has(.profile-card[data-profile="SCALP"].selected) #scanResultDetails h4{color:#ff91a4;text-shadow:0 0 14px #ff245455}
+#scanPage:has(.profile-card[data-profile="INTRADAY"].selected) #scanResultDetails h4{color:#83d5ff;text-shadow:0 0 14px #13a8ff55}
+#scanPage:has(.profile-card[data-profile="SWING"].selected) #scanResultDetails h4{color:#83efb8;text-shadow:0 0 14px #19d78b55}
+@media(max-width:700px){
+ #scanResults .result-summary{font-size:15px;line-height:1.6}
+ #scanResultDetails p,#scanResultDetails li{font-size:16px;line-height:1.7}
+ #scanResultDetails h4{font-size:18px;margin-top:22px}
+ #scanResultDetails .chart-validation small{font-size:13px;line-height:1.6}
+}
+
 </style>
 </head>
 <body>
