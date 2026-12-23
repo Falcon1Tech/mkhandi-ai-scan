@@ -461,9 +461,7 @@ function clearUploadsForProfileChange(){
   if(chartUrls[i])URL.revokeObjectURL(chartUrls[i]);chartUrls[i]=null;chartFiles[i]=null;
   document.getElementById("status"+i).textContent="Profile changed · Upload "+scanProfiles[activeProfile][i];renderUploadSlot(i);
   if(asset2Urls[i])URL.revokeObjectURL(asset2Urls[i]);asset2Urls[i]=null;asset2Files[i]=null;
-  const input=document.getElementById("asset2chart"+i);input.value="";
-  const dz=input.closest(".upload-card").querySelector(".dropzone");
-  dz.innerHTML='<label for="asset2chart'+i+'"><span class="upload-icon">＋</span>Choose chart image<br><small>PNG, JPG or WEBP</small></label><input id="asset2chart'+i+'" type="file" accept="image/png,image/jpeg,image/webp" hidden>';
+  renderAsset2Slot(i);
   document.getElementById("asset2status"+i).textContent="Profile changed · Upload "+scanProfiles[activeProfile][i];
  }
 }
