@@ -721,10 +721,10 @@ setInterval(()=>{if(!document.hidden)refreshAccountData()},15000);
   const tfs=profiles[next],summary=document.getElementById("profileSummary");
   if(summary)summary.textContent=next+" · "+tfs.join(" / ");
   document.querySelectorAll("#scanPage .upload-card[data-slot]").forEach(slot=>{
-   const index=Number(slot.dataset.slot),map=[2,1,0],role=["Execution","Confirmation","Higher Timeframe"];
+   const index=Number(slot.dataset.slot),role=["Higher Timeframe","Confirmation","Execution"];
    const badge=slot.querySelector("[data-tf]"),heading=slot.querySelector(".upload-head strong");
-   if(badge)badge.textContent=tfs[map[index]];
-   if(heading)heading.textContent="CHART 0"+(index+1)+" · "+role[index];
+   if(badge)badge.textContent=tfs[index];
+   if(heading)heading.textContent="CHART 0"+(3-index)+" · "+role[index];
   });
  }
  window.addEventListener("pointerup",applyProfileFromEvent,true);
