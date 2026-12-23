@@ -185,12 +185,8 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
       <button class="action" data-page="settings"><span class="a-icon">⚙</span><strong>Settings</strong><small>Preferences &amp; account</small><span class="go" style="background:#405674">➜</span></button>
     </section>
     <section class="lower">
-      <article class="panel"><div class="panel-head"><div><div class="panel-title">Market Watchlist</div><div class="panel-meta"><i class="dot"></i>Feed connection pending</div></div><button class="manage" data-page="watchlist">Manage</button></div>
-        <div class="market-row"><div class="market-name"><span class="market-badge">B</span>Boom 500 Index</div><span class="market-price">—</span><span class="market-change">Awaiting feed</span></div>
-        <div class="market-row"><div class="market-name"><span class="market-badge">B</span>Boom 1000 Index</div><span class="market-price">—</span><span class="market-change">Awaiting feed</span></div>
-        <div class="market-row"><div class="market-name"><span class="market-badge crash">C</span>Crash 1000 Index</div><span class="market-price">—</span><span class="market-change">Awaiting feed</span></div>
-        <div class="market-row"><div class="market-name"><span class="market-badge vol">V</span>Volatility 25 (1s) Index</div><span class="market-price">—</span><span class="market-change">Awaiting feed</span></div>
-        <div class="market-row"><div class="market-name"><span class="market-badge vol">V</span>Volatility 50 (1s) Index</div><span class="market-price">—</span><span class="market-change">Awaiting feed</span></div>
+      <article class="panel"><div class="panel-head"><div><div class="panel-title">Core Market Watchlist</div><div class="panel-meta" id="homeFeedStatus"><i class="dot"></i>Connecting to Deriv live feed…</div></div><button class="manage" data-page="watchlist">Manage</button></div>
+        <div id="homeMarketRows"></div>
       </article>
       <article class="panel"><div class="panel-head"><div><div class="panel-title">Recent Signals</div><div class="panel-meta">Verified signal records</div></div><button class="manage" data-page="signals">View all</button></div>
         <div class="empty">No signal records are connected to this new interface yet.<br>Existing signal history will be integrated in the data-connection phase.</div>
@@ -209,7 +205,7 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
     </div>
   </div>
   <div class="scan-panel"><div class="panel-head"><div><div class="panel-title">Chart Evidence</div><div class="panel-meta">Upload one clear chart for each required timeframe</div></div></div>
-    <div class="scan-toolbar"><label>Instrument<select id="scanInstrument" aria-label="Select or auto-detect instrument"><option value="AUTO">Auto-detect from chart</option><option>Boom 500 Index</option><option>Boom 1000 Index</option><option>Boom 300 Index</option><option>Boom 600 Index</option><option>Boom 900 Index</option><option>Crash 1000 Index</option><option>Crash 900 Index</option><option>Crash 600 Index</option><option>Crash 300 Index</option><option>Step Index</option><option>Volatility 5 Index</option><option>Volatility 10 Index</option><option>Volatility 25 Index</option><option>Volatility 50 Index</option><option>Volatility 75 Index</option><option>Volatility 100 Index</option><option>Volatility 25 (1s) Index</option><option>Volatility 50 (1s) Index</option><option>Volatility 75 (1s) Index</option><option>Volatility 100 (1s) Index</option><option>Volatility 150 (1s) Index</option><option>Volatility 250 (1s) Index</option><option>Volatility 10 (1s) Index</option><option>Volatility 5 (1s) Index</option></select></label><div class="completion" id="profileSummary">INTRADAY · H4 / H1 / M15 · Execution M15</div></div>
+    <div class="scan-toolbar"><label>Instrument<select id="scanInstrument" aria-label="Select or auto-detect instrument"><option value="AUTO">Auto-detect from chart</option><option>Boom 500 Index</option><option>Boom 1000 Index</option><option>Boom 300 Index</option><option>Boom 600 Index</option><option>Boom 900 Index</option><option>Crash 1000 Index</option><option>Crash 500 Index</option><option>Crash 900 Index</option><option>Crash 600 Index</option><option>Crash 300 Index</option><option>Step Index</option><option>Volatility 5 Index</option><option>Volatility 10 Index</option><option>Volatility 25 Index</option><option>Volatility 50 Index</option><option>Volatility 75 Index</option><option>Volatility 100 Index</option><option>Volatility 25 (1s) Index</option><option>Volatility 50 (1s) Index</option><option>Volatility 75 (1s) Index</option><option>Volatility 100 (1s) Index</option><option>Volatility 150 (1s) Index</option><option>Volatility 250 (1s) Index</option><option>Volatility 10 (1s) Index</option><option>Volatility 5 (1s) Index</option></select></label><div class="completion" id="profileSummary">INTRADAY · H4 / H1 / M15 · Execution M15</div></div>
     <div class="upload-grid" style="margin-top:16px">
       <article class="upload-card" data-slot="0"><div class="upload-head"><strong>CHART 01 · Higher timeframe</strong><span class="tf-tag" data-tf>H4</span></div><div class="dropzone" id="drop0"><label for="chart0"><span class="upload-icon">＋</span>Choose chart image<br><small>PNG, JPG or WEBP</small></label><input id="chart0" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="upload-actions"><small id="status0">No image selected</small><span><button class="mini-btn" data-replace="0">Replace</button> <button class="mini-btn danger" data-remove="0">Remove</button><button class="mini-btn" data-preview="0">Preview</button></span></div></article>
       <article class="upload-card" data-slot="1"><div class="upload-head"><strong>CHART 02 · Confirmation</strong><span class="tf-tag" data-tf>H1</span></div><div class="dropzone" id="drop1"><label for="chart1"><span class="upload-icon">＋</span>Choose chart image<br><small>PNG, JPG or WEBP</small></label><input id="chart1" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="upload-actions"><small id="status1">No image selected</small><span><button class="mini-btn" data-replace="1">Replace</button> <button class="mini-btn danger" data-remove="1">Remove</button><button class="mini-btn" data-preview="1">Preview</button></span></div></article>
@@ -247,7 +243,7 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
  <div class="settings-grid">
   <section class="settings-card"><h3>Scan preferences</h3><p>Choose defaults for your manual chart analysis workflow.</p>
    <div class="settings-field"><div><label for="defaultProfile">Default trading profile</label><small>Preselect this profile when opening Scan Charts.</small></div><select id="defaultProfile"><option>INTRADAY</option><option>SCALP</option><option>SWING</option></select></div>
-   <div class="settings-field"><div><label for="defaultInstrument">Preferred instrument</label><small>Starting instrument shown in the scan workspace.</small></div><select id="defaultInstrument"><option value="AUTO">Auto-detect from chart</option><option>Boom 500 Index</option><option>Boom 1000 Index</option><option>Boom 300 Index</option><option>Boom 600 Index</option><option>Boom 900 Index</option><option>Crash 1000 Index</option><option>Crash 900 Index</option><option>Crash 600 Index</option><option>Crash 300 Index</option><option>Step Index</option><option>Volatility 5 Index</option><option>Volatility 10 Index</option><option>Volatility 25 Index</option><option>Volatility 50 Index</option><option>Volatility 75 Index</option><option>Volatility 100 Index</option><option>Volatility 25 (1s) Index</option><option>Volatility 50 (1s) Index</option><option>Volatility 75 (1s) Index</option><option>Volatility 100 (1s) Index</option><option>Volatility 150 (1s) Index</option><option>Volatility 250 (1s) Index</option><option>Volatility 10 (1s) Index</option><option>Volatility 5 (1s) Index</option></select></div>
+   <div class="settings-field"><div><label for="defaultInstrument">Preferred instrument</label><small>Starting instrument shown in the scan workspace.</small></div><select id="defaultInstrument"><option value="AUTO">Auto-detect from chart</option><option>Boom 500 Index</option><option>Boom 1000 Index</option><option>Boom 300 Index</option><option>Boom 600 Index</option><option>Boom 900 Index</option><option>Crash 1000 Index</option><option>Crash 500 Index</option><option>Crash 900 Index</option><option>Crash 600 Index</option><option>Crash 300 Index</option><option>Step Index</option><option>Volatility 5 Index</option><option>Volatility 10 Index</option><option>Volatility 25 Index</option><option>Volatility 50 Index</option><option>Volatility 75 Index</option><option>Volatility 100 Index</option><option>Volatility 25 (1s) Index</option><option>Volatility 50 (1s) Index</option><option>Volatility 75 (1s) Index</option><option>Volatility 100 (1s) Index</option><option>Volatility 150 (1s) Index</option><option>Volatility 250 (1s) Index</option><option>Volatility 10 (1s) Index</option><option>Volatility 5 (1s) Index</option></select></div>
    <div class="settings-field"><div><label for="confirmBeforeScan">Confirm before analysis</label><small>Ask for confirmation before a manual AI request.</small></div><label class="switch"><input id="confirmBeforeScan" type="checkbox" checked><span></span></label></div>
   </section>
   <section class="settings-card"><h3>Signal criteria</h3><p>Display preferences only. Existing engine thresholds are not modified here.</p>
@@ -385,13 +381,118 @@ document.getElementById("saveSettings").addEventListener("click",async()=>{const
 preferenceIds.forEach(id=>document.getElementById(id).addEventListener("change",()=>{document.getElementById("settingsFeedback").textContent="Unsaved changes";}));
 document.querySelectorAll("[data-copy-result]").forEach(b=>b.addEventListener("click",async()=>{const value=document.getElementById(b.dataset.copyResult).textContent;if(!value||value==="—")return;try{await navigator.clipboard.writeText(value);const old=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=old,1200)}catch{document.getElementById("scanCompletion").textContent="Clipboard access unavailable in this browser."}}));
 
-const defaultMarkets=[{name:"Boom 500 Index",kind:"boom"},{name:"Boom 1000 Index",kind:"boom"},{name:"Crash 1000 Index",kind:"crash"},{name:"Volatility 25 (1s) Index",kind:"volatility"},{name:"Volatility 50 (1s) Index",kind:"volatility"}];
+const CORE_MARKETS=[
+ {name:"Boom 1000 Index",kind:"boom",symbol:"BOOM1000"},
+ {name:"Boom 500 Index",kind:"boom",symbol:"BOOM500"},
+ {name:"Boom 300 Index",kind:"boom",symbol:"BOOM300N"},
+ {name:"Crash 1000 Index",kind:"crash",symbol:"CRASH1000"},
+ {name:"Crash 500 Index",kind:"crash",symbol:"CRASH500"},
+ {name:"Crash 300 Index",kind:"crash",symbol:"CRASH300N"}
+];
+const defaultMarkets=CORE_MARKETS;
 let marketFilter="all",savedWatchlist=null,scannerHealth=[],accountSignals=[],signalEvents=[],savedSignalRecords=[],savedSignalEvents=[],refreshBusy=false;
+let liveSocket=null,liveFeedState="CONNECTING",liveFeedRetry=0,liveReqCounter=8100;
+const liveQuotes={},resolvedSymbols=Object.fromEntries(CORE_MARKETS.map(m=>[m.name,m.symbol])),liveReqSymbols={};
 const kindOf=n=>/^boom/i.test(n)?"boom":/^crash/i.test(n)?"crash":/^step/i.test(n)?"step":/volatility/i.test(n)?"volatility":"other";
-const defaults=defaultMarkets.map(x=>x.name),selectedNames=()=>savedWatchlist?.markets||[];
-function renderMarketChoices(){const names=[...new Set([...defaults,...scannerHealth.map(x=>x.market_name).filter(Boolean),...selectedNames()])];document.getElementById("marketChoices").innerHTML=names.map(n=>'<label class="market-choice"><input type="checkbox" data-market-choice value="'+safeText(n)+'" '+(selectedNames().includes(n)?"checked":"")+'> '+safeText(n)+'</label>').join("")}
-function renderMarkets(){const q=document.getElementById("marketSearch").value.toLowerCase(),cat=document.getElementById("marketCategory").value;const rows=selectedNames().map(name=>({name,kind:kindOf(name),health:scannerHealth.find(x=>x.market_name===name)})).filter(m=>(marketFilter==="all"||m.kind===marketFilter)&&(cat==="all"||m.kind===cat)&&m.name.toLowerCase().includes(q));document.getElementById("watchRows").innerHTML=rows.map(m=>{const v=m.health,dt=v?.last_quote_at?new Date(v.last_quote_at):null,age=dt?Date.now()-dt.getTime():Infinity,valid=v?.last_quote!==null&&v?.last_quote!==undefined&&Number.isFinite(Number(v.last_quote)),fresh=!!v?.deriv_connected&&valid&&age<=120000,stale=!!v?.deriv_connected&&valid&&age>120000,price=valid?Number(v.last_quote).toLocaleString(undefined,{maximumFractionDigits:8}):"—";return '<div class="watch-item"><div class="watch-instrument"><span class="watch-symbol '+(m.kind==="crash"?"crash":m.kind==="volatility"?"vol":"")+'">'+(m.kind==="crash"?"C":m.kind==="volatility"?"V":m.kind==="step"?"S":"B")+'</span><div>'+safeText(m.name)+'<div class="watch-muted">'+safeText(v?.symbol||"Symbol pending")+'</div></div></div><span class="watch-price">'+price+'</span><span class="watch-muted">'+(dt&&!isNaN(dt)?dt.toLocaleString():"No quote recorded")+'</span><span class="watch-muted '+(fresh?"watch-online":stale?"watch-stale":"watch-offline")+'">'+(fresh?"Live snapshot":stale?"Stale quote":v?.last_error?"Feed unavailable":"Awaiting scanner")+'</span></div>'}).join("");document.getElementById("watchNoResults").style.display=rows.length?"none":"block";document.querySelectorAll("[data-market-filter]").forEach(b=>b.classList.toggle("active",b.dataset.marketFilter===marketFilter));document.getElementById("watchSelectedCount").textContent=rows.length;const online=rows.filter(m=>m.health?.deriv_connected&&m.health.last_quote!==null&&Date.now()-new Date(m.health.last_quote_at).getTime()<=120000).length;document.getElementById("watchOnlineCount").textContent=online+" / "+rows.length;const latest=rows.map(m=>m.health?.last_quote_at).filter(Boolean).sort().at(-1);document.getElementById("watchUpdatedAt").textContent=latest?new Date(latest).toLocaleTimeString():"No quotes";document.getElementById("watchFeedStatus").textContent=online?"DERIV SNAPSHOTS · CONNECTED":"DERIV SNAPSHOTS · WAITING"}
-async function loadWatchlist(){const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const [w,q]=await Promise.all([supabaseClient.from("mkhandi_watchlists").select("user_id,markets,symbols,market_names,scan_interval_minutes,enabled,updated_at").eq("user_id",user.id).maybeSingle(),supabaseClient.from("mkhandi_scanner_health").select("symbol,market_name,deriv_connected,last_quote,last_quote_at,last_error,updated_at").order("market_name")]);if(w.error)throw w.error;if(q.error)throw q.error;savedWatchlist=w.data||{user_id:user.id,markets:defaults,scan_interval_minutes:30,enabled:true};scannerHealth=q.data||[];document.getElementById("watchEnabled").value=String(savedWatchlist.enabled!==false);document.getElementById("watchInterval").value=String(savedWatchlist.scan_interval_minutes===60?60:30);renderMarketChoices();renderMarkets()}
+const defaults=defaultMarkets.map(x=>x.name),selectedNames=()=>savedWatchlist?.markets||defaults;
+const normalizeMarketName=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function feedAge(q){return q?Date.now()-Number(q.receivedAt||0):Infinity}
+function renderHomeMarkets(){
+ const host=document.getElementById("homeMarketRows");if(!host)return;
+ const names=selectedNames().length?selectedNames():defaults;
+ host.innerHTML=names.map(name=>{
+  const kind=kindOf(name),symbol=resolvedSymbols[name]||CORE_MARKETS.find(m=>m.name===name)?.symbol;
+  const q=liveQuotes[symbol],health=scannerHealth.filter(x=>x.market_name===name).sort((a,b)=>Date.parse(b.last_quote_at||b.updated_at||0)-Date.parse(a.last_quote_at||a.updated_at||0))[0];
+  const isLive=!!q&&feedAge(q)<120000,hasSnapshot=!!health?.deriv_connected&&health.last_quote!==null&&Date.now()-Date.parse(health.last_quote_at)<=120000;
+  const price=isLive?q.quote:hasSnapshot?health.last_quote:null,updated=isLive?new Date(q.epoch*1000).toLocaleTimeString():hasSnapshot?new Date(health.last_quote_at).toLocaleTimeString():"";
+  return '<div class="market-row"><div class="market-name"><span class="market-badge '+(kind==="crash"?"crash":"")+'">'+(kind==="crash"?"C":"B")+'</span>'+safeText(name)+'</div><span class="market-price">'+(price===null||price===undefined?"—":Number(price).toLocaleString(undefined,{maximumFractionDigits:8}))+'</span><span class="market-change">'+(isLive?"LIVE · "+updated:hasSnapshot?"Snapshot · "+updated:"Waiting for feed")+'</span></div>';
+ }).join("");
+ const status=document.getElementById("homeFeedStatus");
+ if(status)status.innerHTML='<i class="dot"></i>'+(Object.values(liveQuotes).some(q=>feedAge(q)<120000)?"Deriv live tick stream connected":liveFeedState==="CONNECTED"?"Deriv connected · waiting for first tick":liveFeedState==="RECONNECTING"?"Reconnecting to Deriv…":liveFeedState==="ERROR"?"Deriv feed unavailable":"Connecting to Deriv live feed…");
+}
+function renderMarkets(){
+ const q=document.getElementById("marketSearch").value.toLowerCase(),cat=document.getElementById("marketCategory").value;
+ const rows=selectedNames().map(name=>{
+  const health=scannerHealth.filter(x=>x.market_name===name).sort((a,b)=>Date.parse(b.last_quote_at||b.updated_at||0)-Date.parse(a.last_quote_at||a.updated_at||0))[0];
+  return {name,kind:kindOf(name),health,symbol:resolvedSymbols[name]||CORE_MARKETS.find(m=>m.name===name)?.symbol||health?.symbol};
+ }).filter(m=>(marketFilter==="all"||m.kind===marketFilter)&&(cat==="all"||m.kind===cat)&&m.name.toLowerCase().includes(q));
+ document.getElementById("watchRows").innerHTML=rows.map(m=>{
+  const v=m.health,live=liveQuotes[m.symbol],liveFresh=!!live&&feedAge(live)<120000,dt=liveFresh?new Date(live.epoch*1000):v?.last_quote_at?new Date(v.last_quote_at):null;
+  const snapshotValid=v?.last_quote!==null&&v?.last_quote!==undefined&&Number.isFinite(Number(v.last_quote)),snapshotFresh=!!v?.deriv_connected&&snapshotValid&&dt&&Date.now()-dt.getTime()<=120000;
+  const price=liveFresh?live.quote:snapshotValid?Number(v.last_quote):"—";
+  const status=liveFresh?"LIVE TICK":snapshotFresh?"SERVER SNAPSHOT":v?.last_error?"FEED UNAVAILABLE":"WAITING FOR FEED";
+  return '<div class="watch-item"><div class="watch-instrument"><span class="watch-symbol '+(m.kind==="crash"?"crash":m.kind==="volatility"?"vol":"")+'">'+(m.kind==="crash"?"C":m.kind==="volatility"?"V":m.kind==="step"?"S":"B")+'</span><div>'+safeText(m.name)+'<div class="watch-muted">'+safeText(m.symbol||v?.symbol||"Resolving Deriv symbol")+'</div></div></div><span class="watch-price">'+(price==="—"?"—":Number(price).toLocaleString(undefined,{maximumFractionDigits:8}))+'</span><span class="watch-muted">'+(dt&&!isNaN(dt)?dt.toLocaleTimeString():"No tick received")+'</span><span class="watch-muted '+(liveFresh||snapshotFresh?"watch-online":v?.last_error?"watch-stale":"watch-offline")+'">'+status+'</span></div>';
+ }).join("");
+ document.getElementById("watchNoResults").style.display=rows.length?"none":"block";
+ document.querySelectorAll("[data-market-filter]").forEach(b=>b.classList.toggle("active",b.dataset.marketFilter===marketFilter));
+ document.getElementById("watchSelectedCount").textContent=rows.length;
+ const online=rows.filter(m=>{const q=liveQuotes[m.symbol];return (!!q&&feedAge(q)<120000)||(!!m.health?.deriv_connected&&m.health.last_quote!==null&&Date.now()-Date.parse(m.health.last_quote_at)<=120000)}).length;
+ document.getElementById("watchOnlineCount").textContent=online+" / "+rows.length;
+ const latest=rows.map(m=>liveQuotes[m.symbol]?.epoch?new Date(liveQuotes[m.symbol].epoch*1000):m.health?.last_quote_at?new Date(m.health.last_quote_at):null).filter(Boolean).sort((a,b)=>b-a)[0];
+ document.getElementById("watchUpdatedAt").textContent=latest?latest.toLocaleTimeString():"No quotes";
+ document.getElementById("watchFeedStatus").textContent=Object.values(liveQuotes).some(q=>feedAge(q)<120000)?"DERIV LIVE · CONNECTED":liveFeedState==="CONNECTED"?"CONNECTED · WAITING FOR TICKS":liveFeedState==="RECONNECTING"?"RECONNECTING…":"WAITING FOR DERIV";
+ renderHomeMarkets();
+}
+function renderMarketChoices(){
+ const names=[...new Set([...defaults,...selectedNames()])];
+ document.getElementById("marketChoices").innerHTML=names.map(n=>'<label class="market-choice"><input type="checkbox" data-market-choice value="'+safeText(n)+'" '+(selectedNames().includes(n)?"checked":"")+'> '+safeText(n)+'</label>').join("");
+}
+function connectLiveFeed(){
+ if(liveSocket&&(liveSocket.readyState===WebSocket.OPEN||liveSocket.readyState===WebSocket.CONNECTING))return;
+ liveFeedState="CONNECTING";renderHomeMarkets();
+ let ws;
+ try{ws=new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");liveSocket=ws}
+ catch(e){liveFeedState="ERROR";renderHomeMarkets();return}
+ ws.onopen=()=>{
+  liveFeedRetry=0;liveFeedState="CONNECTED";renderHomeMarkets();
+  ws.send(JSON.stringify({active_symbols:"brief",req_id:1}));
+ };
+ ws.onmessage=event=>{
+  let message;try{message=JSON.parse(event.data)}catch{return}
+  if(message.msg_type==="active_symbols"&&Array.isArray(message.active_symbols)){
+   for(const market of CORE_MARKETS){
+    const match=message.active_symbols.find(item=>[item.display_name,item.market_display_name,item.underlying_symbol_name].some(value=>normalizeMarketName(value)===normalizeMarketName(market.name)));
+    const symbol=match?.symbol||market.symbol;resolvedSymbols[market.name]=symbol;
+    const req_id=++liveReqCounter;liveReqSymbols[req_id]=symbol;
+    ws.send(JSON.stringify({ticks:symbol,subscribe:1,req_id}));
+   }
+   renderMarkets();return;
+  }
+  if(message.msg_type==="tick"&&message.tick){
+   const symbol=message.tick.symbol||liveReqSymbols[Number(message.req_id)]||message.echo_req?.ticks;
+   const quote=Number(message.tick.quote),epoch=Number(message.tick.epoch);
+   if(symbol&&Number.isFinite(quote)){
+    liveQuotes[symbol]={quote,epoch:Number.isFinite(epoch)?epoch:Math.floor(Date.now()/1000),receivedAt:Date.now()};
+    liveFeedState="CONNECTED";renderMarkets();
+   }
+  }
+  if(message.error){liveFeedState="ERROR";renderHomeMarkets()}
+ };
+ ws.onerror=()=>{liveFeedState="RECONNECTING";renderHomeMarkets()};
+ ws.onclose=()=>{
+  if(liveSocket===ws)liveSocket=null;
+  liveFeedState="RECONNECTING";renderMarkets();
+  const delay=Math.min(30000,1500*Math.pow(2,Math.min(liveFeedRetry++,5)));
+  setTimeout(connectLiveFeed,delay);
+ };
+}
+async function loadWatchlist(){
+ const {data:{user}}=await supabaseClient.auth.getUser();
+ if(!user){
+  savedWatchlist={markets:defaults,scan_interval_minutes:30,enabled:true};scannerHealth=[];
+  document.getElementById("watchSaveStatus").textContent="Sign in to save personal watchlist preferences; public live prices remain available.";
+  renderMarketChoices();renderMarkets();return;
+ }
+ const [w,q]=await Promise.all([
+  supabaseClient.from("mkhandi_watchlists").select("user_id,markets,symbols,market_names,scan_interval_minutes,enabled,updated_at").eq("user_id",user.id).maybeSingle(),
+  supabaseClient.from("mkhandi_scanner_health").select("symbol,market_name,deriv_connected,last_quote,last_quote_at,last_error,updated_at").order("market_name")
+ ]);
+ if(w.error)throw w.error;if(q.error)throw q.error;
+ savedWatchlist=w.data||{user_id:user.id,markets:defaults,scan_interval_minutes:30,enabled:true};scannerHealth=q.data||[];
+ document.getElementById("watchEnabled").value=String(savedWatchlist.enabled!==false);
+ document.getElementById("watchInterval").value=String(savedWatchlist.scan_interval_minutes===60?60:30);
+ renderMarketChoices();renderMarkets();
+}
 async function saveWatchlist(){const {data:{user}}=await supabaseClient.auth.getUser();if(!user)throw Error("Please sign in again.");const markets=[...document.querySelectorAll("[data-market-choice]:checked")].map(x=>x.value);if(!markets.length||markets.length>10)throw Error("Choose between 1 and 10 markets.");const payload={user_id:user.id,markets,enabled:document.getElementById("watchEnabled").value==="true",scan_interval_minutes:Number(document.getElementById("watchInterval").value),updated_at:new Date().toISOString()};const {data,error}=await supabaseClient.from("mkhandi_watchlists").upsert(payload,{onConflict:"user_id"}).select("user_id,markets,symbols,market_names,scan_interval_minutes,enabled,updated_at").single();if(error)throw error;savedWatchlist=data;renderMarketChoices();renderMarkets()}
 document.getElementById("saveWatchlist").addEventListener("click",async()=>{const b=document.getElementById("saveWatchlist"),s=document.getElementById("watchSaveStatus");b.disabled=true;s.textContent="Saving…";try{await saveWatchlist();s.textContent="Saved to your account."}catch(e){s.textContent=e.message||"Save failed."}finally{b.disabled=false}});
 document.getElementById("marketSearch").addEventListener("input",renderMarkets);document.getElementById("marketCategory").addEventListener("change",renderMarkets);document.querySelectorAll("[data-market-filter]").forEach(b=>b.addEventListener("click",()=>{marketFilter=b.dataset.marketFilter;renderMarkets()}));document.getElementById("resetMarketFilters").addEventListener("click",()=>{document.getElementById("marketSearch").value="";document.getElementById("marketCategory").value="all";marketFilter="all";renderMarkets()});
@@ -429,6 +530,7 @@ document.getElementById('signalRows').addEventListener('click',async e=>{const b
 function renderHistory(){const rows=accountSignals.filter(r=>matchSignal(r,true)),stats=document.querySelectorAll("#historyPage .history-metrics .result-cell strong");if(stats.length>=3){stats[0].textContent=accountSignals.length;stats[1].textContent="—";stats[2].textContent=signalEvents.length}document.getElementById("historyRows").innerHTML=rows.length?rows.map(r=>{const ev=signalEvents.filter(x=>x.signal_id===r.id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));return '<div class="history-signal"><div class="signal-record-top"><strong>'+safeText(r.market_name)+' · '+safeText(r.direction)+'</strong><span class="signal-tag '+(r.direction==="BUY"?"buy":"sell")+'">'+safeText(statusName(r.status))+'</span></div><div class="signal-record-meta">Recorded '+new Date(r.created_at).toLocaleString()+' · Confidence '+(r.confidence??"—")+'%</div>'+ev.map(x=>'<div class="history-event"><span class="history-event-dot"></span><div><strong>'+safeText(x.event_type.replaceAll("_"," "))+'</strong><small>'+new Date(x.created_at).toLocaleString()+(x.price!==null?" · Price "+fmt(x.price):"")+'</small></div></div>').join("")+(r.completion_reason?'<div class="signal-record-meta">'+safeText(r.completion_reason)+'</div>':"")+'</div>'}).join(""):'<div class="history-empty"><h3>No matching signal history</h3><p>No stored signal records match the selected filters.</p></div>'}
 async function loadSignalHistory(){const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const {data,error}=await supabaseClient.from("mkhandi_signals").select("id,user_id,symbol,market_name,direction,status,entry,invalidation,tp1,tp2,confidence,rationale,technical_snapshot,authenticated_at,completed_at,completion_reason,created_at,updated_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;accountSignals=data||[];const ids=accountSignals.map(r=>r.id);if(ids.length){const {data:ev,error:ee}=await supabaseClient.from("mkhandi_signal_events").select("id,signal_id,event_type,price,details,created_at").in("signal_id",ids).order("created_at",{ascending:false});if(ee)throw ee;signalEvents=ev||[]}else signalEvents=[];renderSignals();renderHistory()}
 async function refreshAccountData(){if(refreshBusy)return;refreshBusy=true;try{await Promise.all([loadWatchlist(),loadSignalHistory(),loadSavedSignalManager()])}catch(e){console.error("Account data refresh failed",e);document.getElementById("watchSaveStatus").textContent=e.message||"Could not load account data.";document.getElementById("signalRows").innerHTML='<div class="scan-error">'+safeText(e.message)+'</div>';document.getElementById("historyRows").innerHTML='<div class="scan-error">'+safeText(e.message)+'</div>'}finally{refreshBusy=false}}
+connectLiveFeed();refreshAccountData().catch(e=>console.error("Initial account refresh failed",e));
 ["signalSearch","signalProfile","signalType","signalStatus"].forEach(id=>document.getElementById(id).addEventListener(id==="signalSearch"?"input":"change",renderSignals));["historySearch","historyProfile","historyPeriod","historyDecision"].forEach(id=>document.getElementById(id).addEventListener(id==="historySearch"?"input":"change",renderHistory));
 document.getElementById("resetHistory").addEventListener("click",()=>{["historySearch"].forEach(id=>document.getElementById(id).value="");["historyProfile","historyPeriod","historyDecision"].forEach(id=>document.getElementById(id).value="all");renderHistory()});
 
