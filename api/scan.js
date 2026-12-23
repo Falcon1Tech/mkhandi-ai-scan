@@ -258,10 +258,6 @@ module.exports = async function handler(req, res) {
   }
   if (req.method !== "POST") return send(res, 405, { error: "Use POST to upload chart screenshots." });
   try {
-    const authHeader = String(req.headers.authorization || "");
-    const tokenMatch = /^Bearer\s+(.+)$/i.exec(authHeader);
-    if (!tokenMatch) return send(res, 401, { error: "Please sign in to run an AI chart scan." });
-    await verifySupabaseAccessToken(tokenMatch[1].trim());
     if (!process.env.OPENAI_API_KEY) return send(res, 503, { error: "OpenAI is not configured on this deployment. Add OPENAI_API_KEY in Vercel Project Settings → Environment Variables, then redeploy." });
     const body = await readBody(req);
     const fields = parseMultipart(body, req.headers["content-type"]);
