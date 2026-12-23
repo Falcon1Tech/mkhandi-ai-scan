@@ -249,20 +249,6 @@ function normalizeAndValidate(result, fields) {
 }
 
 
-async function verifySupabaseAccessToken(token) {
-  const projectUrl = process.env.SUPABASE_URL || "https://xrthszxomclwrleezkem.supabase.co";
-  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_UeJC9UkWWeaFrbOPbyWDNA_2dJZzkD4";
-  if (!token || !publishableKey) throw Object.assign(new Error("Authentication is required. Please sign in again."), { status: 401 });
-  const response = await fetch(projectUrl + "/auth/v1/user", {
-    method: "GET",
-    headers: { "apikey": publishableKey, "Authorization": "Bearer " + token }
-  });
-  if (!response.ok) throw Object.assign(new Error("Your session is invalid or expired. Please sign in again."), { status: 401 });
-  const user = await response.json();
-  if (!user || !user.id || user.is_anonymous) throw Object.assign(new Error("A verified account session is required."), { status: 401 });
-  return user;
-}
-
 module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Origin", "*");
