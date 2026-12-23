@@ -695,6 +695,45 @@ document.getElementById("resetHistory").addEventListener("click",()=>{["historyS
 setInterval(()=>{if(!document.hidden)refreshAccountData()},15000);
 
 
+
 </script>
+<script>
+/* Reliable profile input bridge: handles iOS touch/pointer and keyboard clicks. */
+(function(){
+ const allowed=new Set(["SNIPER","SCALP","INTRADAY","SWING"]);
+ function applyProfileFromEvent(event){
+  const target=event.target;
+  const card=target&&target.closest?target.closest("#scanPage [data-profile]"):null;
+  if(!card||!allowed.has(card.dataset.profile))return;
+  const next=card.dataset.profile;
+  if(typeof activeProfile!=="undefined"&&activeProfile===next)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(typeof activeProfile!=="undefined")activeProfile=next;
+  document.querySelectorAll("#scanPage [data-profile]").forEach(item=>{
+   const selected=item===card;
+   item.classList.toggle("selected",selected);
+   item.setAttribute("aria-pressed",String(selected));
+  });
+  try{if(typeof clearUploadsForProfileChange==="function")clearUploadsForProfileChange()}catch(error){console.error("Profile upload reset failed",error)}
+  try{if(typeof refreshScan==="function")refreshScan()}catch(error){console.error("Profile timeframe refresh failed",error)}
+  const profiles={SNIPER:["M15","M5","M1"],SCALP:["H1","M15","M5"],INTRADAY:["H4","H1","M15"],SWING:["D1","H4","H1"]};
+  const tfs=profiles[next],summary=document.getElementById("profileSummary");
+  if(summary)summary.textContent=next+" · "+tfs.join(" / ");
+  document.querySelectorAll("#scanPage .upload-card[data-slot]").forEach(slot=>{
+   const index=Number(slot.dataset.slot),map=[2,1,0],role=["Execution","Confirmation","Higher Timeframe"];
+   const badge=slot.querySelector("[data-tf]"),heading=slot.querySelector(".upload-head strong");
+   if(badge)badge.textContent=tfs[map[index]];
+   if(heading)heading.textContent="CHART 0"+(index+1)+" · "+role[index];
+  });
+ }
+ window.addEventListener("pointerup",applyProfileFromEvent,true);
+ window.addEventListener("click",applyProfileFromEvent,true);
+})();
+</script>
+<style>
+#scanPage .profile-grid{position:relative;z-index:5}
+#scanPage .profile-card{position:relative;z-index:6;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style>
 <div class="preview-modal" id="chartPreviewModal" role="dialog" aria-modal="true" aria-label="Chart screenshot preview"><div class="preview-dialog"><div class="preview-dialog-head"><strong id="chartPreviewTitle">Chart preview</strong><button type="button" class="preview-close" id="closeChartPreview">Close</button></div><img id="chartPreviewImage" alt="Full-size uploaded chart preview"></div></div>
 </body></html>
