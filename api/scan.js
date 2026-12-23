@@ -332,7 +332,7 @@ module.exports = async function handler(req, res) {
         model,
         input: [{ role: "user", content }],
         text: { format: { type: "json_schema", name: "mkhandi_chart_analysis", strict: true, schema: outputSchema } },
-        max_output_tokens: 1600
+        max_output_tokens: 2200
       }),
       signal: AbortSignal.timeout(50000)
     });
