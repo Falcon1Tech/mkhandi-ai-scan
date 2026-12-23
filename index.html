@@ -216,6 +216,14 @@ main{min-width:0;padding:26px clamp(18px,2.1vw,38px) 42px}.topbar{display:flex;a
 #scanPage .upload-head{padding-right:0;min-height:40px}
 #scanPage .upload-head .tf-tag{position:static}
 #scanPage .upload-thumb{position:static;display:none}
+/* Keep fixed mobile navigation clear of scan upload actions */
+@media(max-width:700px){
+ #scanPage{padding-bottom:112px}
+ #scanPage .upload-grid{padding-bottom:18px}
+ #scanPage .scan-footer{margin-bottom:10px}
+ .mobile-bottom{bottom:calc(12px + env(safe-area-inset-bottom));}
+}
+
 
 </style>
 </head>
