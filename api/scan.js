@@ -214,35 +214,12 @@ const outputSchema = {
 
 // Deterministic MMS Fibonacci engine. Coefficients are mapped from the range low (0.0) to range high (1.0).
 // This keeps all prices reproducible; the AI identifies/assesses anchors, but does not calculate these levels.
+// MMS manual overlay intentionally exposes only the two user-drawn anchor prices.
 function calculateMmsFibonacciLevels(rangeLow, rangeHigh) {
   if (!Number.isFinite(rangeLow) || !Number.isFinite(rangeHigh) || rangeLow <= 0 || rangeHigh <= rangeLow) return null;
-  const span = rangeHigh - rangeLow;
-  const coefficients = [
-    [2.4, "TP2 BUY"], [1.8, "TP1 BUY"], [1.2, "Second-chance BUY"],
-    [1.0, "BUY"], [0.5, "SL"], [0.0, "SELL"],
-    [-0.2, "Second-chance SELL"], [-0.8, "TP1 SELL"], [-1.4, "TP2 SELL"]
-  ];
-  const levels = {};
-  for (const [coefficient, label] of coefficients) {
-    levels[String(coefficient)] = {
-      label,
-      price: Number((rangeLow + span * coefficient).toFixed(8))
-    };
-  }
   return {
     range_low: Number(rangeLow.toFixed(8)),
-    range_high: Number(rangeHigh.toFixed(8)),
-    range_size: Number(span.toFixed(8)),
-    levels,
-    buy_entry: levels["1"].price,
-    sell_entry: levels["0"].price,
-    stop_loss: levels["0.5"].price,
-    buy_tp1: levels["1.8"].price,
-    buy_second_chance: levels["1.2"].price,
-    buy_tp2: levels["2.4"].price,
-    sell_second_chance: levels["-0.2"].price,
-    sell_tp1: levels["-0.8"].price,
-    sell_tp2: levels["-1.4"].price
+    range_high: Number(rangeHigh.toFixed(8))
   };
 }
 
@@ -251,6 +228,18 @@ function normalizeAndValidate(result, fields) {
   let reasons = Array.isArray(result.reasons) ? result.reasons.slice(0, 8) : [];
   let warnings = Array.isArray(result.warnings) ? result.warnings.slice(0, 8) : [];
   let recommendation = direction;
+  const scoreEvidence = result.market_structure_intelligence?.confidence_breakdown || {};
+  const scoreParts = [
+    [scoreEvidence.higher_timeframe_alignment,20],[scoreEvidence.clear_structure,20],
+    [scoreEvidence.confirmed_break,20],[scoreEvidence.retest_or_continuation_pullback,20],
+    [scoreEvidence.momentum_pattern_confluence,10],[scoreEvidence.target_space_and_risk_reward,10]
+  ];
+  const structuredScore = scoreParts.reduce((sum,[value,max]) => sum + Math.max(0,Math.min(max,Number(value)||0)),0);
+  result.confidence = Math.min(Number.isFinite(result.confidence)?result.confidence:0,structuredScore);
+  if (direction !== "NO TRADE" && structuredScore < 60) {
+    recommendation = "NO TRADE";
+    warnings.push("The evidence-weighted setup confidence is below 60/100; no actionable signal is authenticated.");
+  }
   const chartChecks = Array.isArray(result.chart_validation) ? result.chart_validation.slice(0, 3) : [];
   const chartMismatch = result.instrument_matches_selection === false || chartChecks.length !== 3 ||
     chartChecks.some(check => check.timeframe_matches !== true || check.readable !== true);
@@ -335,15 +324,26 @@ function normalizeAndValidate(result, fields) {
         target_space_and_risk_reward: Math.max(0,Math.min(10,Number(confidence.target_space_and_risk_reward)||0))
       };
       const total = Object.values(parts).reduce((sum,n)=>sum+n,0);
+      const levelList = (items) => {
+        const values = Array.isArray(items) ? items.slice(0,2).map(level) : [];
+        while (values.length < 2) values.push({level:"UNAVAILABLE",timeframe:"Not established",classification:"UNAVAILABLE",role:"Chart evidence does not support another distinct level."});
+        return values;
+      };
       const se = m.second_entry || {};
+      const secondDirection = ["BUY","SELL"].includes(se.direction) ? se.direction : "NONE";
+      const secondScore = Math.max(0,Math.min(100,Number(se.setup_confidence_score)||0));
+      const secondRR = Number.isFinite(se.risk_reward) ? se.risk_reward : null;
+      const secondFieldsReady = Boolean(se.entry_zone && se.invalidation && se.next_target && se.required_confirmation);
+      const secondAvailability = se.availability === "AVAILABLE" && secondDirection !== "NONE" && secondScore >= 60 && secondRR !== null && secondRR >= 1.2 && secondFieldsReady
+        ? "AVAILABLE" : (["DEVELOPING","WAITING"].includes(se.availability) && secondDirection !== "NONE" ? se.availability : "UNAVAILABLE");
       return {
         current_structure: { formation:safe(m.current_structure?.formation,"Not reliably identifiable"), direction:["BULLISH","BEARISH","RANGE","UNCLEAR"].includes(m.current_structure?.direction)?m.current_structure.direction:"UNCLEAR", active_roof:safe(m.current_structure?.active_roof,"UNAVAILABLE",100), active_floor:safe(m.current_structure?.active_floor,"UNAVAILABLE",100), status:["INTACT","DEVELOPING","BROKEN","RETESTING","INVALIDATED","UNCLEAR"].includes(m.current_structure?.status)?m.current_structure.status:"UNCLEAR", trigger:safe(m.current_structure?.trigger,"No confirmed structural trigger",300) },
         previous_structure: { previous_roof:safe(m.previous_structure?.previous_roof,"UNAVAILABLE",100), previous_floor:safe(m.previous_structure?.previous_floor,"UNAVAILABLE",100), formation:safe(m.previous_structure?.formation,"No previous formation confirmed",160), status:safe(m.previous_structure?.status,"Historical reference",100), transition:safe(m.previous_structure?.transition,"No confirmed transition",300) },
-        critical_resistance:Array.isArray(m.critical_resistance)?m.critical_resistance.slice(0,2).map(level):[],
-        critical_support:Array.isArray(m.critical_support)?m.critical_support.slice(0,2).map(level):[],
+        critical_resistance:levelList(m.critical_resistance),
+        critical_support:levelList(m.critical_support),
         minor_resistance:level(m.minor_resistance), minor_support:level(m.minor_support),
         signal_lifecycle:{ status:["DEVELOPING","BREAKOUT CONFIRMED","RETEST CONFIRMED","ACTIVE — ENTRY AVAILABLE","ACTIVE — ORIGINAL ENTRY MISSED","WAITING FOR RETRACEMENT","RETRACEMENT ENTRY AVAILABLE","INVALIDATED","COMPLETED","NO ACTIVE SIGNAL"].includes(m.signal_lifecycle?.status)?m.signal_lifecycle.status:"NO ACTIVE SIGNAL", original_entry:safe(m.signal_lifecycle?.original_entry,"Not established",100), original_invalidation:safe(m.signal_lifecycle?.original_invalidation,"Not established",100), next_entry_zone:safe(m.signal_lifecycle?.next_entry_zone,"Not established",160), required_confirmation:safe(m.signal_lifecycle?.required_confirmation,"No confirmed trigger",300), explanation:safe(m.signal_lifecycle?.explanation,"No active signal lifecycle evidence",350) },
-        second_entry:{ direction:["BUY","SELL","NONE"].includes(se.direction)?se.direction:"NONE", availability:["AVAILABLE","DEVELOPING","WAITING","UNAVAILABLE"].includes(se.availability)?se.availability:"UNAVAILABLE", entry_zone:safe(se.entry_zone,"Not established",120), required_confirmation:safe(se.required_confirmation,"No separate trigger confirmed",300), execution_timeframe:safe(se.execution_timeframe,fields.executionTimeframe||"Not established",12), invalidation:safe(se.invalidation,"Not established",120), next_target:safe(se.next_target,"Not established",120), risk_reward:Number.isFinite(se.risk_reward)?se.risk_reward:null, setup_confidence_score:Math.max(0,Math.min(100,Number(se.setup_confidence_score)||0)), reason:safe(se.reason,"No independent second-entry evidence confirmed",350) },
+        second_entry:{ direction:secondDirection, availability:secondAvailability, entry_zone:safe(se.entry_zone,"Not established",120), required_confirmation:safe(se.required_confirmation,"No separate trigger confirmed",300), execution_timeframe:safe(se.execution_timeframe,fields.executionTimeframe||"Not established",12), invalidation:safe(se.invalidation,"Not established",120), next_target:safe(se.next_target,"Not established",120), risk_reward:secondRR, setup_confidence_score:secondScore, reason:safe(se.reason,"No independent second-entry evidence confirmed",350) },
         confidence_breakdown:{...parts,total,score_type:"SETUP CONFIDENCE — NOT WIN PROBABILITY"}
       };
     })(),
