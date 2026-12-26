@@ -479,11 +479,13 @@ function conditionalShareText(data,scenario,index){
  const val=v=>v===undefined||v===null||v===""?"—":String(v);
  const asset=canonicalAssetName(data.instrument_identification||data.instrument||document.getElementById("scanInstrument").value);
  const profile=String(data.trade_style||activeProfile||"").toUpperCase();
- return ["🎯 MKHANDI AI SCAN — CONDITIONAL SETUP","",asset+" · "+profile,"📌 SETUP: "+val(scenario.setup_name||("Conditional setup "+(index+1))),"🧭 DIRECTION: "+val(scenario.direction),"⏳ STATUS: "+val(String(scenario.status||"").replace(/_/g," ")),"🕒 TIMEFRAME: "+val(scenario.timeframe),"","🎯 TRIGGER: "+val(scenario.trigger_level),"📋 ACTIVATION: "+val(scenario.trigger_rule),"📍 POSSIBLE ENTRY: "+val(scenario.entry_zone),"🛑 INVALIDATION: "+val(scenario.invalidation_level),"⚠️ INVALIDATION RULE: "+val(scenario.invalidation_rule),"✅ TARGET 1: "+val(scenario.target_1),"🚀 TARGET 2: "+val(scenario.target_2),"","🧠 EVIDENCE: "+val(scenario.evidence),"","⚠️ Conditional plan only. Wait for the stated trigger and confirmation. Not an instruction to enter early or add exposure.","MKHANDI AI SCAN"].join("\n");
+ return ["🎯 MKHANDI AI SCAN — CONDITIONAL SETUP","",asset+" · "+profile,"📌 SETUP: "+val(scenario.setup_name||("Conditional setup "+(index+1))),"📉 DIRECTION: "+val(scenario.direction),"⏳ STATUS: "+val(String(scenario.status||"").replace(/_/g," ")),"🕒 TIMEFRAME: "+val(scenario.timeframe),"","🎯 TRIGGER: "+val(scenario.trigger_level)+" — "+val(scenario.trigger_rule),"💰 POSSIBLE ENTRY: "+val(scenario.entry_zone),"🛑 INVALIDATION: "+val(scenario.invalidation_level)+" — "+val(scenario.invalidation_rule),"✅ TARGET 1: "+val(scenario.target_1),"🚀 TARGET 2: "+val(scenario.target_2),"","⚠️ Conditional setup. Wait for the trigger and confirmation before entry.","MKHANDI AI SCAN"].join("\n");
 }
 function allConditionalShareText(data){
  const scenarios=Array.isArray(data.conditional_scenarios)?data.conditional_scenarios:[];
- return ["📊 MKHANDI AI SCAN — ALL CONDITIONAL SETUPS","",canonicalAssetName(data.instrument_identification||data.instrument)+" · "+String(data.trade_style||activeProfile||"").toUpperCase(),"MAIN DECISION: "+String(data.recommendation||"NO TRADE").toUpperCase(),"",...scenarios.flatMap((s,n)=>["━━━━━━━━━━━━━━━━━━","SETUP "+(n+1)+" — "+String(s.setup_name||"Conditional setup"),"DIRECTION: "+String(s.direction||"—")+" · "+String(s.status||"—").replace(/_/g," ")+" · "+String(s.timeframe||"—"),"TRIGGER: "+String(s.trigger_level||"—")+" — "+String(s.trigger_rule||"—"),"POSSIBLE ENTRY: "+String(s.entry_zone||"—"),"INVALIDATION: "+String(s.invalidation_level||"—")+" — "+String(s.invalidation_rule||"—"),"TARGETS: "+String(s.target_1||"—")+" · "+String(s.target_2||"—"),"EVIDENCE: "+String(s.evidence||"—"),""]), "⚠️ Conditional plans only. Each setup requires its own trigger confirmation. Do not enter early or treat these as active trades.","MKHANDI AI SCAN"].join("\n");
+ const asset=canonicalAssetName(data.instrument_identification||data.instrument);
+ const profile=String(data.trade_style||activeProfile||"").toUpperCase();
+ return ["📊 MKHANDI AI SCAN — ALL CONDITIONAL SETUPS","",asset+" · "+profile,"",...scenarios.flatMap((s,n)=>["━━━━━━━━━━━━━━━━━━","🎯 SETUP "+(n+1)+" — "+String(s.setup_name||"Conditional setup"),"📉 DIRECTION: "+String(s.direction||"—"),"⏳ STATUS: "+String(s.status||"—").replace(/_/g," "),"🕒 TIMEFRAME: "+String(s.timeframe||"—"),"🎯 TRIGGER: "+String(s.trigger_level||"—")+" — "+String(s.trigger_rule||"—"),"💰 POSSIBLE ENTRY: "+String(s.entry_zone||"—"),"🛑 INVALIDATION: "+String(s.invalidation_level||"—")+" — "+String(s.invalidation_rule||"—"),"✅ TARGET 1: "+String(s.target_1||"—"),"🚀 TARGET 2: "+String(s.target_2||"—"),""]), "⚠️ Conditional setups. Wait for each setup's trigger and confirmation before entry.","MKHANDI AI SCAN"].join("\n");
 }
 function drawShareWrapped(ctx,text,x,y,maxWidth,lineHeight,font,color,maxLines=5){
  ctx.font=font;ctx.fillStyle=color;const words=String(text||"—").split(/\s+/);let line="",count=0;
@@ -504,12 +506,12 @@ async function createConditionalImage(data,scenarios,title){
  for(let n=0;n<scenarios.length;n++){
   const s=scenarios[n];c.fillStyle="#16304e";c.fillRect(76,y,928,2);y+=48;
   y=drawShareWrapped(c,(n+1)+". "+(s.setup_name||"Conditional setup")+" · "+(s.direction||"—"),104,y,860,36,"900 28px Arial","#9ed9ff",2);
-  const fields=[["STATUS",String(s.status||"—").replace(/_/g," ")],["TIMEFRAME",s.timeframe],["TRIGGER",String(s.trigger_level||"—")+" — "+String(s.trigger_rule||"—")],["POSSIBLE ENTRY",s.entry_zone],["INVALIDATION",String(s.invalidation_level||"—")+" — "+String(s.invalidation_rule||"—")],["TARGETS",String(s.target_1||"—")+" · "+String(s.target_2||"—")],["EVIDENCE",s.evidence]];
+  const fields=[["STATUS",String(s.status||"—").replace(/_/g," ")],["TIMEFRAME",s.timeframe],["TRIGGER",String(s.trigger_level||"—")+" — "+String(s.trigger_rule||"—")],["POSSIBLE ENTRY",s.entry_zone],["INVALIDATION",String(s.invalidation_level||"—")+" — "+String(s.invalidation_rule||"—")],["TARGET 1",s.target_1],["TARGET 2",s.target_2]];
   for(const [label,value] of fields){c.fillStyle="#91a8c9";c.font="800 17px Arial";c.fillText(label,104,y);y+=25;y=drawShareWrapped(c,value,104,y,860,28,"600 21px Arial","#f4f7ff",4);y+=8;}
   y+=26;
  }
  y+=12;c.strokeStyle="#29496e";c.beginPath();c.moveTo(76,y);c.lineTo(1004,y);c.stroke();y+=44;
- y=drawShareWrapped(c,"Conditional plans only. Wait for the stated trigger and confirmation. Not an instruction to enter early or add exposure.",76,y,920,28,"600 18px Arial","#9bb0ce",3);
+ y=drawShareWrapped(c,"Conditional setup. Wait for the trigger and confirmation before entry.",76,y,920,28,"600 18px Arial","#9bb0ce",3);
  y+=24;c.fillStyle="#f2f6ff";c.font="800 20px Arial";c.fillText("MKHANDI AI SCAN",76,y);
  const out=document.createElement("canvas");out.width=W;out.height=Math.min(5900,y+70);out.getContext("2d").drawImage(temp,0,0,W,out.height,0,0,W,out.height);
  return new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(Error("Could not create conditional setup image.")),"image/png"));
