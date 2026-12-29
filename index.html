@@ -644,7 +644,8 @@ document.getElementById("runDeepScan").addEventListener("click",async()=>{
   completion.textContent="One asset analysed successfully · "+profileAtStart+" profile.";
   document.getElementById("scanResults").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(e){
-  completion.textContent="Analysis could not be completed.";
+  completion.textContent="Analysis failed: "+(e.message||"Unexpected analysis error.");
+  document.getElementById("resultsCardsHost").innerHTML='<div class="scan-error" role="alert"><strong>AI Deep Scan could not produce a result</strong><p>'+safeText(e.message||"Unexpected analysis error.")+'</p><p>Your uploaded charts are still available. Correct the issue and run the scan again.</p></div>';
   document.getElementById("scanResultDetails").innerHTML='<div class="scan-error">'+safeText(e.message||"Unexpected analysis error.")+'</div>';
  }finally{wrap.classList.remove("scan-loading");btn.removeAttribute("aria-busy");refreshScan();btn.textContent="Run AI Deep Scan";}
 });

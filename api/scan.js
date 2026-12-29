@@ -533,7 +533,7 @@ module.exports = async function handler(req, res) {
         model,
         input: [{ role: "user", content }],
         text: { format: { type: "json_schema", name: "mkhandi_chart_analysis", strict: true, schema: outputSchema } },
-        max_output_tokens: 4600
+        max_output_tokens: 8000
       }),
       signal: AbortSignal.timeout(50000)
     });
@@ -546,9 +546,17 @@ module.exports = async function handler(req, res) {
       return send(res, status, { error: "MKHANDI AI could not complete the scan: " + detail });
     }
     const outputText = (payload.output || []).flatMap(item => item.content || []).filter(item => item.type === "output_text").map(item => item.text).join("\n");
-    if (!outputText) return send(res, 502, { error: "OpenAI returned no chart analysis. Please try again with clearer screenshots." });
+    if (!outputText) {
+      const reason = payload.incomplete_details?.reason || payload.error?.message || payload.status || "No output text returned";
+      console.error("MKHANDI scan returned no output text:", JSON.stringify({ status: payload.status, reason }));
+      return send(res, 502, { error: "The AI analysis returned no usable result (" + reason + "). Please retry once; if it repeats, share this message with support." });
+    }
     let analysis;
-    try { analysis = JSON.parse(outputText); } catch { return send(res, 502, { error: "The AI response could not be validated. Please retry the scan." }); }
+    try { analysis = JSON.parse(outputText); } catch (parseError) {
+      const reason = payload.incomplete_details?.reason || payload.status || "invalid JSON";
+      console.error("MKHANDI scan response was incomplete or invalid:", JSON.stringify({ status: payload.status, reason, outputLength: outputText.length, parseError: parseError.message }));
+      return send(res, 502, { error: "The AI response was incomplete (" + reason + "). The scan has not been saved as a result. Please retry; if it repeats, share this message with support." });
+    }
     return send(res, 200, normalizeAndValidate(analysis, fields));
   } catch (error) {
     console.error("MKHANDI /api/scan error:", error);
