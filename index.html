@@ -427,7 +427,9 @@ function displayNumber(value){return value===null||value===undefined||value===""
 function canonicalAssetName(value){
  const raw=String(value||"");
  const match=raw.match(/\b(Boom|Crash)\s*(\d+)\b/i);
- return match?match[1][0].toUpperCase()+match[1].slice(1).toLowerCase()+" "+match[2]:"Unidentified asset";
+ if(match)return match[1][0].toUpperCase()+match[1].slice(1).toLowerCase()+" "+match[2];
+ if(/\bstep\s*index\b/i.test(raw))return "Step Index";
+ return "Unidentified asset";
 }
 let latestScanResult=null;
 function signalShareText(data){
